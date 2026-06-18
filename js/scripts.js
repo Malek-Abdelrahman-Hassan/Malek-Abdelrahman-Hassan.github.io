@@ -47,6 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
             this.speedX = (Math.random() - 0.5) * 0.3;
             this.speedY = (Math.random() - 0.5) * 0.3;
             this.opacity = Math.random() * 0.4 + 0.1;
+            // Aurora stardust: magenta / violet / cyan mix
+            const palette = ['255, 77, 157', '139, 92, 246', '34, 211, 238'];
+            this.rgb = palette[Math.floor(Math.random() * palette.length)];
         }
 
         update() {
@@ -74,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+            ctx.fillStyle = `rgba(${this.rgb}, ${this.opacity})`;
             ctx.fill();
         }
     }
@@ -99,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (dist < maxDist) {
                     const opacity = (1 - dist / maxDist) * 0.12;
                     ctx.beginPath();
-                    ctx.strokeStyle = `rgba(0, 212, 255, ${opacity})`;
+                    ctx.strokeStyle = `rgba(139, 92, 246, ${opacity})`;
                     ctx.lineWidth = 0.5;
                     ctx.moveTo(particles[a].x, particles[a].y);
                     ctx.lineTo(particles[b].x, particles[b].y);
@@ -148,6 +151,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. NAVBAR SCROLL EFFECT
     // ==========================================
     const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scrollProgress');
+
+    function updateScrollProgress() {
+        if (!scrollProgress) return;
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgress.style.width = pct + '%';
+    }
 
     let ticking = false;
     window.addEventListener('scroll', () => {
@@ -155,11 +167,13 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => {
                 navbar.classList.toggle('scrolled', window.pageYOffset > 50);
                 updateActiveNav();
+                updateScrollProgress();
                 ticking = false;
             });
             ticking = true;
         }
     });
+    updateScrollProgress();
 
     // Active nav link highlight
     const sections = document.querySelectorAll('section[id]');
@@ -234,8 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
         'Software Development Engineer',
         'Autonomous Vehicle SW Tester',
         'Embedded Systems Engineer',
-        'ISTQB Certified Tester',
-        'AUTOSAR OS Developer'
+        'Web Developer & Freelancer',
+        'I Build Client Web Experiences',
+        'Engineer & Future Builder',
+        'Aspiring Entrepreneur',
+        'Lifelong Learner'
     ];
 
     const typingText = document.getElementById('typingText');
