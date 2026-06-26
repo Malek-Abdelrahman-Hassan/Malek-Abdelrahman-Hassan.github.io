@@ -356,4 +356,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ==========================================
+    // 11. COLLAPSIBLE TOGGLES (Selected Projects, more roles)
+    // ==========================================
+    document.querySelectorAll('.toggle-trigger').forEach(btn => {
+        const panel = btn.nextElementSibling;
+        if (!panel || !panel.classList.contains('toggle-panel')) return;
+        btn.addEventListener('click', () => {
+            const isOpen = panel.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            const label = btn.querySelector('span');
+            if (btn.classList.contains('activities-toggle') && label) {
+                label.textContent = isOpen ? 'Show fewer roles' : 'Show more roles';
+            }
+        });
+    });
+
 });

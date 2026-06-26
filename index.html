@@ -143,24 +143,6 @@
                     <p>
                         But I'm not just an engineer. Years of <strong>leading teams</strong> — heading committees, managing programs, and raising funds — taught me to think in terms of people, products, and impact. I'm equally passionate about <strong>business and entrepreneurship</strong>, and my goal is to keep growing into someone who builds great companies, not just great code.
                     </p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <div class="highlight-icon"><i class="fas fa-car-side"></i></div>
-                            <span>Autonomous Vehicles</span>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon"><i class="fas fa-microchip"></i></div>
-                            <span>Embedded Systems</span>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon"><i class="fas fa-vial"></i></div>
-                            <span>Software Testing</span>
-                        </div>
-                        <div class="highlight-item">
-                            <div class="highlight-icon"><i class="fas fa-cogs"></i></div>
-                            <span>AUTOSAR</span>
-                        </div>
-                    </div>
                 </div>
                 <div class="about-card scroll-reveal">
                     <div class="terminal-window">
@@ -231,31 +213,6 @@
                         Leading people and shipping outcomes — thinking in products, value, and impact,
                         and eager to build businesses of my own.
                     </p>
-                </div>
-            </div>
-            <div class="growth-strip scroll-reveal">
-                <div class="growth-step">
-                    <div class="growth-num">01</div>
-                    <div class="growth-info">
-                        <h4>Learn</h4>
-                        <p>Stay curious — devour new skills, fields, and ideas relentlessly.</p>
-                    </div>
-                </div>
-                <div class="growth-arrow"><i class="fas fa-arrow-right"></i></div>
-                <div class="growth-step">
-                    <div class="growth-num">02</div>
-                    <div class="growth-info">
-                        <h4>Apply</h4>
-                        <p>Put knowledge to work — turn theory into real, working results.</p>
-                    </div>
-                </div>
-                <div class="growth-arrow"><i class="fas fa-arrow-right"></i></div>
-                <div class="growth-step">
-                    <div class="growth-num">03</div>
-                    <div class="growth-info">
-                        <h4>Build</h4>
-                        <p>Create lasting value — products, businesses, and a great future.</p>
-                    </div>
                 </div>
             </div>
         </div>
@@ -364,11 +321,13 @@
                 </div>
             </div>
 
-            <!-- Projects Grid: 3 x 2 -->
-            <h3 class="subsection-title">
+            <!-- Projects Grid: 3 x 2 (collapsible) -->
+            <button class="subsection-title toggle-trigger" aria-expanded="false">
                 <i class="fas fa-code"></i>
-                Selected Projects
-            </h3>
+                <span>Selected Projects</span>
+                <i class="fas fa-chevron-down toggle-chevron"></i>
+            </button>
+            <div class="toggle-panel">
             <div class="projects-grid">
                 <!-- Voice-Over client work (combined) -->
                 <div class="project-card scroll-reveal">
@@ -492,6 +451,7 @@
                         <span>UART</span>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -774,6 +734,11 @@
                     </div>
                 </div>
 
+                <button class="toggle-trigger activities-toggle" aria-expanded="false">
+                    <span>Show more roles</span>
+                    <i class="fas fa-chevron-down toggle-chevron"></i>
+                </button>
+                <div class="toggle-panel">
                 <div class="activity-card-full scroll-reveal">
                     <div class="activity-card-left">
                         <div class="activity-icon"><i class="fab fa-google"></i></div>
@@ -831,6 +796,7 @@
                             <li>Organized clothes fairs for social services.</li>
                         </ul>
                     </div>
+                </div>
                 </div>
             </div>
         </div>

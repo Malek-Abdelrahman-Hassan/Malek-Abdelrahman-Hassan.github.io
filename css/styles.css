@@ -217,6 +217,19 @@ a { color: inherit; text-decoration: none; }
 .project-tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
 .project-tech span { font-family: var(--font-mono); font-size: 0.68rem; padding: 4px 10px; background: var(--bg-2); color: var(--type); border-radius: 4px; border: 1px solid var(--line); }
 .subsection-title { font-family: var(--font-mono); font-weight: 700; font-size: 1.4rem; margin: 0 0 24px; display: flex; align-items: center; gap: 12px; }
+
+/* ============ COLLAPSIBLE TOGGLES ============ */
+.toggle-trigger { cursor: pointer; font-family: var(--font-mono); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); transition: var(--transition); }
+.toggle-trigger:hover { border-color: var(--accent); color: var(--accent); }
+.toggle-chevron { margin-left: auto; color: var(--accent); transition: transform var(--transition); font-size: 0.82em; }
+.toggle-trigger[aria-expanded="true"] .toggle-chevron { transform: rotate(180deg); }
+.toggle-panel { max-height: 0; overflow: hidden; transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+.toggle-panel.open { max-height: 5000px; }
+.subsection-title.toggle-trigger { width: 100%; padding: 16px 20px; }
+.subsection-title.toggle-trigger i:first-child { color: var(--accent); }
+.activities-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 880px; margin: 0 auto; padding: 14px 20px; font-weight: 600; font-size: 0.9rem; }
+.activities-toggle .toggle-chevron { margin-left: 4px; }
+.toggle-panel .activity-card-full { margin-top: 20px; }
 .subsection-title i { color: var(--accent); }
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .vo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
@@ -225,12 +238,13 @@ a { color: inherit; text-decoration: none; }
 
 /* ============ SKILLS ============ */
 .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.skill-category { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; transition: var(--transition); }
+.skill-category { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; transition: var(--transition); }
 .skill-category:hover { border-color: var(--accent); box-shadow: 0 12px 30px rgba(20,30,60,0.07); }
 .skill-category-header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
 .skill-category-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--accent); }
 .skill-category-header h3 { font-family: var(--font-mono); font-weight: 700; font-size: 1.2rem; }
-.skill-item { margin-bottom: 16px; }
+.skill-item { margin-bottom: 12px; }
+.skill-category-header { margin-bottom: 16px; }
 .skill-info { display: flex; justify-content: space-between; margin-bottom: 7px; }
 .skill-name { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; }
 .skill-level { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); text-transform: uppercase; }
