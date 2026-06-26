@@ -272,6 +272,72 @@ Typography · Layout & components · Signature effects · Generation prompt.
 - **Signature effects:** gold particle field, shimmering gold gradients, elegant slow reveals, 3D tilt.
 - **Generation prompt:** *Build a dark "royal luxe" portfolio theme on black `#0c0c0d` with gold `#d4af37` (bright `#f0d77b`, deep `#9a7b25`) accents and Cormorant Garamond serif + Inter. Use gold hairline borders, shimmering gold gradient text and dividers, generous spacing, a gold particle field, slow elegant reveals, and subtle 3D tilt.*
 
+## 19. Code Studio — Dynamic IDE (evolves "ide")
+
+- **Folder:** `themes/studio/` · **Light** · `data-tilt="off"`
+- **Personality:** A polished, *animated* take on the IDE theme with a fixed, correct editor-window portrait.
+- **Mood:** clean, kinetic, syntax-highlighted, modern dev-tool.
+- **Palette:** bg `#fbfbfd`/`#f3f5f9`, chrome `#f6f8fb`, lines `#e6e9f0`/`#d3d8e4`, ink `#1b1f2a`; tokens keyword `#9b2bd6`, function `#b0750a`, string `#c0392b`, number `#0a9e6e`, type `#1d8aa6`, variable `#2563eb`, comment `#16a34a`; accent `#2563eb`; tri-stop gradient `linear-gradient(120deg,#2563eb,#06b6d4,#9b2bd6)`.
+- **Typography:** JetBrains Mono (display/UI), Inter (body).
+- **Layout & components:** tab-bar navbar with `#` links + sliding gradient underline; hero is a code panel with a line-number gutter and `const role = "…"` typing line; **portrait is a clean editor window** — a fixed title bar (`profile.png` + three traffic-light dots drawn via `radial-gradient`) sits *above* the image (padding-top, never overlapping the photo); section titles read `function Title()`.
+- **Signature effects:** continuously animated tri-color gradient (name, section lines, skill bars, scroll bar via `slideGrad`), spinning blurred orb behind the window, floating chips, blinking caret, hover scale-in accent bars; no tilt/particles.
+- **Generation prompt:** *Build a light, dynamic VS Code-style IDE portfolio on `#fbfbfd` with JetBrains Mono + Inter and real syntax-token colors, but make it animated: a continuously shifting blue→cyan→violet gradient on the name, section underlines, skill bars and scroll progress; a tab-bar navbar with `#` links and a sliding underline; a code-panel hero with a line-number gutter and `const role="…"` blinking-caret typing. Render the portrait as a proper editor window where the `profile.png` title bar (three colored dots) sits ABOVE the image via padding-top so text never overlaps the photo. No tilt or particles.*
+
+## 20. Glacier — Dynamic Frost (evolves "frost")
+
+- **Folder:** `themes/glacier/` · **Light** · `data-tilt="off"`
+- **Personality:** The frost glassmorphism look, made alive with drifting light and shifting gradients.
+- **Mood:** cool, airy, luminous, fluid, premium.
+- **Palette:** bg `#eaf3fb`/`#e3f0f5`, frosted glass `rgba(255,255,255,.55)`; **sky `#2b8fd6`**, **teal `#16b8a6`**, indigo `#5b6ee8`; four-stop animated gradient across sky/teal/indigo.
+- **Typography:** Sora (display), Inter (body), JetBrains Mono (labels).
+- **Layout & components:** floating pill navbar; heavy `blur(16px)` frosted cards with `20px` radius; `about.json` glass terminal.
+- **Signature effects:** three **drifting aurora blobs** (`drift1/2/3` translate+scale), an **animated frosted mesh overlay** (`body::before` meshShift), a **conic orb that spins** behind a gently **floating portrait frame**, animated floating chips, and shifting gradient text/section-lines/skill-bars (`slideGrad`). Reduced-motion friendly.
+- **Generation prompt:** *Take a cool light glassmorphism portfolio (sky `#2b8fd6`, teal `#16b8a6`, indigo `#5b6ee8`, Sora + Inter, frosted blur cards, floating pill nav) and make it dynamic: three blurred aurora blobs slowly drifting and scaling, an animated multi-radial frosted mesh overlay, a spinning conic gradient orb behind a softly floating portrait frame, floating chips, and a continuously animated gradient on the name, section lines and skill bars.*
+
+## 21. Schematic — Live Blueprint (evolves "blueprint")
+
+- **Folder:** `themes/schematic/` · **Light** · `data-tilt="off"`
+- **Personality:** The engineering blueprint, but the drawing is *alive* — the grid pans and a scanner sweeps it.
+- **Mood:** precise, technical, kinetic, instrument-like.
+- **Palette:** paper `#eef3f8`/`#f7fafc`, blue grid `rgba(31,78,140,.10–.18)`, ink `#11243d`; **blueprint blue `#1f4e8c`**, cyan `#0aa2c0`, annotation red `#c0392b`.
+- **Typography:** Space Grotesk (display), Inter (body), JetBrains Mono (labels).
+- **Layout & components:** fine+coarse grid background; thin `1.5px` blue-bordered cards; portrait framed as `FIG. 1 — M. ABDELRAHMAN` with dashed inner frame; tick-marked section underlines.
+- **Signature effects:** **panning grid** (`gridPan` animates background-position), a **roaming cyan glow** (`body::before`, behind content at z-index −1), a **sweeping horizontal scan line** (`body::after`, glowing, travels top→bottom), a gently **floating titled portrait** with an animated dashed inner frame, and draw-in section lines.
+- **Generation prompt:** *Build a light "engineering blueprint" portfolio (drafting-paper `#eef3f8`, fine+coarse blue grid, navy ink, blueprint blue `#1f4e8c`, cyan `#0aa2c0`, red annotations, Space Grotesk + JetBrains Mono, `FIG. 1` titled portrait, tick-marked section lines) and make the background dynamic: slowly pan the grid, add a roaming cyan radial glow behind content, and a glowing cyan scan line that sweeps vertically down the page on a loop, plus a softly floating portrait frame. No tilt or particles.*
+
+## 22. Prism — Pro Holo + Synthwave (mixes "holo" + "synthwave")
+
+- **Folder:** `themes/prism/` · **Dark** · `data-particle="120,200,255"`
+- **Personality:** A professional, restrained blend of holographic iridescence and synthwave neon — refined, not loud.
+- **Mood:** futuristic, premium, neon-night, controlled.
+- **Palette:** deep indigo night bg `#070a18`/`#0c1126`, glass surfaces, soft blue-violet borders `rgba(140,160,255,.16)`; synth pink `#ff5fa2`, indigo violet `#8a7bff`, cyan `#38e0ff`, mint `#8affd9`; accent `#7c8cff`; tri-stop holo gradient pink→violet→cyan.
+- **Typography:** Space Grotesk (display), Orbitron (accent), Inter (body).
+- **Layout & components:** glass `20px` cards; gradient-foil portrait border; holo gradient logo/section accents; cyan particle field.
+- **Signature effects:** a **low-opacity (0.14) spinning conic iridescence** (`body::before`) for subtlety, plus a **synthwave neon perspective grid horizon** at the bottom (`body::after`, `perspective` + `rotateX`, masked to fade upward, scrolling via `gridRun`); animated holo gradient text/bars; cyan particles + cursor glow. Reduced-motion safe.
+- **Generation prompt:** *Build a professional dark theme that blends holographic iridescence with synthwave on deep indigo `#070a18`: glassmorphic cards, a restrained slowly-spinning conic iridescent backdrop at ~0.14 opacity, and a neon perspective grid "horizon" anchored to the bottom (CSS `perspective(420px) rotateX(64deg)`, masked to fade upward, scrolling on a loop) in cyan `#38e0ff` + pink `#ff5fa2`. Use a pink→violet→cyan gradient for the name/bars, Space Grotesk + Orbitron + Inter, a cyan particle field and cursor glow. Keep it tasteful and honor prefers-reduced-motion.*
+
+## 23. Aqua — Liquid + Frost (mixes "liquid" + "frost")
+
+- **Folder:** `themes/aqua/` · **Light** · `data-tilt="off"` (custom magnetic-button script)
+- **Personality:** Liquid's flowing motion fused with frost's frosted glass, in a cool aqua palette.
+- **Mood:** fresh, fluid, glassy, calming, modern.
+- **Palette:** bg `#eef6fb`/`#e9f6f4`, frosted glass `rgba(255,255,255,.55–.8)`; **aqua-teal `#1aa3c4`**, **sky blue `#3c7be0`**, mint `#19c6a6`, soft cyan `#6ad8ff`; gradient `linear-gradient(120deg,#1aa3c4,#3c7be0,#19c6a6)`.
+- **Typography:** Sora (display), Inter (body), JetBrains Mono (labels).
+- **Layout & components:** floating pill navbar; large `28px` radius cards with **heavy `blur(18px)` frost applied to every surface**; morphing liquid blob behind the portrait; gradient name/icons.
+- **Signature effects:** animated cool **mesh-gradient background** (`meshFlow`), **morphing organic blob** behind the portrait (`blobMorph`), animated gradient text, and **magnetic buttons** (custom JS leans `.btn` toward the cursor). Reduced-motion safe.
+- **Generation prompt:** *Blend a flowing liquid-gradient portfolio with frosted glass into a cool aqua theme on `#eef6fb`: an animated multi-radial mesh background and a morphing organic blob behind the portrait (from "liquid"), but apply heavy `blur(18px)` frosted glass to every card, the navbar and chips (from "frost"). Use aqua-teal `#1aa3c4`, sky `#3c7be0`, mint `#19c6a6`, soft cyan `#6ad8ff`, Sora + Inter, animated gradient text, and magnetic buttons via a small script. Honor prefers-reduced-motion.*
+
+## 24. Cipher — Light Code Rain (evolves "matrix", non-green)
+
+- **Folder:** `themes/cipher/` · **Light** · `data-tilt="off"` (custom rain canvas)
+- **Personality:** The Matrix "code rain" vibe reimagined on a bright background with indigo/blue glyphs instead of green.
+- **Mood:** hacker-lite, kinetic, technical, clean.
+- **Palette:** paper bg `#f4f6fc`/`#eaeefb`, surfaces `rgba(79,70,229,.045–.08)`, lines `rgba(49,46,129,.16)`/`rgba(79,70,229,.4)`, ink `#1a1b3a`/soft `#46487a`; **indigo `#4f46e5`**, blue `#2563eb`, violet `#7c3aed`.
+- **Typography:** Share Tech Mono (display), JetBrains Mono (body).
+- **Layout & components:** flat bordered cards with indigo hairlines and tiny radius; terminal `$`/`>` prompts; light-paper portrait card (no green tint/blend); white frosted chips.
+- **Signature effects:** **custom `scripts.js`** draws falling katakana/hex glyphs on `#particleCanvas` with a **light trail fade** (`rgba(244,246,252,0.10)`) and **indigo/blue glyphs** with occasional **violet leading characters** (non-green); soft (low-opacity) scanline overlay; subtle indigo drop-glows on headings; terminal prompt prefixes. Respects `prefers-reduced-motion`.
+- **Generation prompt:** *Reimagine a "Matrix code rain" portfolio as a LIGHT theme that is NOT green: paper background `#f4f6fc`, indigo `#4f46e5` + blue `#2563eb` + violet `#7c3aed`, Share Tech Mono + JetBrains Mono. Write a custom canvas script that rains katakana/hex glyphs with a light translucent trail fade and indigo/blue characters (violet bright leaders). Add a soft low-opacity scanline overlay, terminal `$`/`>` prompts, flat indigo-hairline cards, and gentle indigo drop-shadows on headings instead of heavy neon glow. Honor prefers-reduced-motion.*
+
 ---
 
 ## 0. Aurora — Cosmic (current live root site)
