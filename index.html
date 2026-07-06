@@ -52,6 +52,7 @@
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#education" class="nav-link">Education</a>
+                <a href="#learns" class="nav-link">Learns</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -89,6 +90,10 @@
                     <a href="#projects" class="btn btn-primary">
                         <span>View My Work</span>
                         <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="https://malek-abdelrahman-hassan.github.io/MalekLearns" target="_blank" rel="noopener" class="btn btn-soft">
+                        <i class="fas fa-book-open"></i>
+                        <span>MalekLearns</span>
                     </a>
                     <a href="#contact" class="btn btn-outline">
                         <span>Get In Touch</span>
@@ -167,13 +172,15 @@
   "focus": [
     "Autonomous Vehicle Testing",
     "Embedded Systems",
-    "AUTOSAR OS"
+    "AUTOSAR OS",
+    "System Testing",
+    "Team Leadership"
   ],
   "education": "B.Sc. Computer & Systems Eng.",
   "university": "Ain Shams University",
   "certifications": ["ISTQB CTFL"],
   "publications": 1,
-  "passion": "Making mobility safer"
+  "passion": "Building reliable systems & great teams"
 }</pre>
                             </div>
                         </div>
@@ -264,8 +271,12 @@
                                 End-to-end test lifecycle: intake, prioritization, execution, defect triage, tracking, reporting, and release sign-off.
                             </li>
                             <li>
+                                <span class="detail-tag">Collaborate</span>
+                                A team player and group leader — coordinating across QA, dev, and product, mentoring peers, and driving alignment to ship reliably as one team.
+                            </li>
+                            <li>
                                 <span class="detail-tag">Delivered</span>
-                                500+ scenario-driven test cases, improving feature quality and faster release cycles.
+                                1000+ scenario-driven test cases, improving feature quality and faster release cycles.
                             </li>
                         </ul>
                         <div class="timeline-tags">
@@ -464,155 +475,51 @@
                 <h2 class="section-title scroll-reveal">Technical Arsenal</h2>
                 <div class="section-line scroll-reveal"></div>
             </div>
-            <div class="skills-grid">
-                <div class="skill-category scroll-reveal">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-code"></i></div>
-                        <h3>Programming</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">C Programming</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">C for Embedded</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">C++ (11/14/17)</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Python</span>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Java</span>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-                        </div>
-                    </div>
+            <div class="skills-editor scroll-reveal">
+                <div class="editor-bar">
+                    <span class="editor-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </span>
+                    <span class="editor-title">skills.config.js</span>
                 </div>
-                <div class="skill-category scroll-reveal">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-microchip"></i></div>
-                        <h3>Embedded & Automotive</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">RTOS / AUTOSAR OS</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">AUTOSAR Architecture</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">ARM / Microcontrollers</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">SystemVerilog / RTL</span>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="68"></div></div>
+                <div class="editor-body">
+                    <div class="skill-row scroll-reveal">
+                        <div class="skill-key"><i class="fas fa-code"></i> programming</div>
+                        <div class="skill-chips">
+                            <span class="skill-chip core">C Programming</span>
+                            <span class="skill-chip core">C for Embedded</span>
+                            <span class="skill-chip core">C++ (11/14/17)</span>
+                            <span class="skill-chip core">Python</span>
+                            <span class="skill-chip">Java</span>
                         </div>
                     </div>
-                </div>
-                <div class="skill-category scroll-reveal">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-vial"></i></div>
-                        <h3>Testing & QA</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Test Design & Execution</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="93"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Scenario / Regression Testing</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Test Automation (Python)</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">ISTQB Methodologies</span>
-                                <span class="skill-level">Certified</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                    <div class="skill-row scroll-reveal">
+                        <div class="skill-key"><i class="fas fa-microchip"></i> embedded</div>
+                        <div class="skill-chips">
+                            <span class="skill-chip core">RTOS / AUTOSAR OS</span>
+                            <span class="skill-chip core">AUTOSAR Architecture</span>
+                            <span class="skill-chip core">ARM / Microcontrollers</span>
+                            <span class="skill-chip">SystemVerilog / RTL</span>
                         </div>
                     </div>
-                </div>
-                <div class="skill-category scroll-reveal">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon"><i class="fas fa-wrench"></i></div>
-                        <h3>Tools & Practices</h3>
+                    <div class="skill-row scroll-reveal">
+                        <div class="skill-key"><i class="fas fa-vial"></i> testing</div>
+                        <div class="skill-chips">
+                            <span class="skill-chip core">Test Design & Execution</span>
+                            <span class="skill-chip core">Scenario / Regression Testing</span>
+                            <span class="skill-chip core">Test Automation (Python)</span>
+                            <span class="skill-chip core">ISTQB Methodologies</span>
+                        </div>
                     </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Git & GitHub</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Data Structures</span>
-                                <span class="skill-level">Advanced</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Jira / TestLink</span>
-                                <span class="skill-level">Proficient</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name">Problem Solving</span>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+                    <div class="skill-row scroll-reveal">
+                        <div class="skill-key"><i class="fas fa-wrench"></i> tools</div>
+                        <div class="skill-chips">
+                            <span class="skill-chip core">Git & GitHub</span>
+                            <span class="skill-chip core">Data Structures</span>
+                            <span class="skill-chip">Jira / TestLink</span>
+                            <span class="skill-chip">Problem Solving</span>
                         </div>
                     </div>
                 </div>
@@ -699,6 +606,45 @@
                     <div class="course-chip">
                         <span class="course-year">2022</span>
                         Full Embedded Systems Diploma
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learns Section -->
+    <section class="section learns" id="learns">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag scroll-reveal">&lt;learning&gt;</span>
+                <h2 class="section-title scroll-reveal">Learning in Public</h2>
+                <div class="section-line scroll-reveal"></div>
+            </div>
+            <div class="learns-card scroll-reveal">
+                <div class="learns-glow"></div>
+                <div class="learns-window-bar">
+                    <span class="learns-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </span>
+                    <span class="learns-window-title">maleklearns — open notebook</span>
+                </div>
+                <div class="learns-body">
+                    <div class="learns-content">
+                        <div class="learns-badge">
+                            <i class="fas fa-book-open"></i>
+                            <span>MalekLearns</span>
+                        </div>
+                        <h3 class="learns-heading">Every book I read, distilled for you.</h3>
+                        <p class="learns-text">
+                            This is my open notebook. Every book I read and course I take gets distilled into
+                            clear, practical summaries — so you can explore and grow alongside me, without the noise.
+                        </p>
+                        <a href="https://malek-abdelrahman-hassan.github.io/MalekLearns" target="_blank" rel="noopener" class="btn btn-primary learns-btn">
+                            <span>Explore MalekLearns</span>
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
                     </div>
                 </div>
             </div>
