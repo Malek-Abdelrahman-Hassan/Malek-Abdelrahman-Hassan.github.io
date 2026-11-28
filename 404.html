@@ -1,43 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fbfbfd">
+    <meta name="theme-color" content="#07090d">
+    <meta name="color-scheme" content="dark">
     <meta name="robots" content="noindex">
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme', theme);
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#07090d' : '#fbfbfd');
-        } catch (e) {}
-      })();
-    </script>
     <title>404 — Page not found | Malek Abdelrahman</title>
     <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Roboto+Condensed:wght@900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
     <main class="notfound">
-        <div class="window">
-            <div class="window-bar">
-                <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                <span class="window-title">malek@portfolio:~</span>
-            </div>
-            <div class="notfound-body">
-                <p><span class="prompt">$</span> <span class="command">cd</span> <span id="missingPath">/this-page</span></p>
-                <p>bash: cd: no such file or directory</p>
-                <h1 class="notfound-code"><span class="hl">404</span></h1>
-                <p>This page doesn't exist — but the rest of the portfolio does.</p>
-                <a class="btn btn-primary" href="/"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Back to home</span></a>
-            </div>
-        </div>
+        <p class="eyebrow">Error 404 · Off route</p>
+        <h1 class="notfound-code">4<span class="accent">0</span>4</h1>
+        <h2 class="section-title">This road <span class="accent">doesn't exist</span>.</h2>
+        <p class="section-lead">The page <code id="missingPath">/this-page</code> isn't on the map — but the rest of the portfolio is.</p>
+        <a class="btn btn-primary" href="/"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Back to home</span></a>
     </main>
     <script>
       document.getElementById('missingPath').textContent = window.location.pathname;

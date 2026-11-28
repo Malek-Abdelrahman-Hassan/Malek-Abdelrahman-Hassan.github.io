@@ -1,6 +1,6 @@
 /* ============================================
-   MALEK ABDELRAHMAN — Code Studio Scripts
-   Theme · navigation · carousel · dialogs · accordions
+   MALEK ABDELRAHMAN — Portfolio scripts
+   Profile reveal · navigation · coverflow · tabs · route · dialogs
    No dependencies. Every module checks its markup exists.
    ============================================ */
 
@@ -9,246 +9,286 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pad = (n) => String(n).padStart(2, '0');
+    const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
+
+    const header = document.getElementById('siteHeader');
+    const hero = document.getElementById('home');
+    const sidebar = document.getElementById('profileSidebar');
+    const profileBar = document.getElementById('profileBar');
 
     // ==========================================
-    // 1. THEME (light / dark, persisted)
+    // 1. PROFILE REVEAL + SCROLLSPY
+    // The sidebar (wide screens) and profile bar (narrow screens)
+    // appear on their own once the hero has scrolled away.
     // ==========================================
-    const THEME_KEY = 'theme';
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    const themeToggles = document.querySelectorAll('[data-theme-toggle]');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    let themeTimer;
+    const navLinks = [...document.querySelectorAll('.site-nav .nav-link')];
+    const spyTargets = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
 
-    function storedTheme() {
-        try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+    function updateProfile() {
+        if (!hero) return;
+        const headerH = header ? header.offsetHeight : 72;
+        const pastHero = hero.getBoundingClientRect().bottom <= headerH + 160;
+        if (sidebar) sidebar.classList.toggle('is-visible', pastHero);
+        if (profileBar) profileBar.classList.toggle('is-visible', pastHero);
     }
 
-    function applyTheme(theme, animate) {
-        if (animate && !reduceMotion.matches) {
-            root.classList.add('theme-switching');
-            clearTimeout(themeTimer);
-            themeTimer = setTimeout(() => root.classList.remove('theme-switching'), 400);
-        }
-        root.setAttribute('data-theme', theme);
-        if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#07090d' : '#fbfbfd');
-        const next = theme === 'dark' ? 'light' : 'dark';
-        themeToggles.forEach(btn => {
-            btn.setAttribute('aria-label', `Switch to ${next} theme`);
-            btn.setAttribute('title', `Switch to ${next} theme`);
-            const label = btn.querySelector('[data-theme-label]');
-            if (label) label.textContent = `"${theme}"`;
+    function updateSpy() {
+        if (!spyTargets.length) return;
+        const line = window.innerHeight * 0.35;
+        let current = spyTargets[0];
+        spyTargets.forEach(section => {
+            if (section.getBoundingClientRect().top <= line) current = section;
         });
-    }
-
-    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-
-    themeToggles.forEach(btn => btn.addEventListener('click', () => {
-        const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-        applyTheme(theme, true);
-    }));
-
-    if (systemDark.addEventListener) {
-        systemDark.addEventListener('change', (e) => {
-            if (!storedTheme()) applyTheme(e.matches ? 'dark' : 'light', true);
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = spyTargets[spyTargets.length - 1];
+        navLinks.forEach(link => {
+            const on = link.getAttribute('href') === `#${current.id}`;
+            link.classList.toggle('active', on);
+            if (on) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
         });
-    }
-
-    // ==========================================
-    // 2. NAVBAR STATE + SCROLL PROGRESS + BACK TO TOP
-    // ==========================================
-    const navbar = document.getElementById('navbar');
-    const scrollProgress = document.getElementById('scrollProgress');
-    const toTop = document.getElementById('toTop');
-
-    function onScroll() {
-        const y = window.scrollY;
-        if (navbar) navbar.classList.toggle('scrolled', y > 40);
-        if (scrollProgress) {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            scrollProgress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-        }
-        if (toTop) toTop.classList.toggle('visible', y > 700);
     }
 
     let ticking = false;
-    window.addEventListener('scroll', () => {
+    function onScroll() {
         if (ticking) return;
         ticking = true;
-        requestAnimationFrame(() => { onScroll(); ticking = false; });
-    }, { passive: true });
-    onScroll();
-
-    if (toTop) {
-        toTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        requestAnimationFrame(() => {
+            updateProfile();
+            updateSpy();
+            ticking = false;
         });
     }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateProfile();
+    updateSpy();
 
-    // ==========================================
-    // 3. SCROLLSPY (sections map to nav links via data-nav)
-    // ==========================================
-    const navLinks = document.querySelectorAll('.nav-link');
-    const spySections = document.querySelectorAll('section[data-nav]');
-
-    if ('IntersectionObserver' in window && spySections.length) {
-        const spy = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                const id = entry.target.dataset.nav;
-                navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        spySections.forEach(section => spy.observe(section));
+    const backTop = document.getElementById('backTop');
+    if (backTop) {
+        backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
     }
 
     // ==========================================
-    // 4. MOBILE NAV
+    // 2. MOBILE NAV
     // ==========================================
-    const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navLinks');
-    const navOverlay = document.getElementById('navOverlay');
+    const menuToggle = document.getElementById('menuToggle');
+    const siteNav = document.getElementById('siteNav');
+    const navBackdrop = document.getElementById('navBackdrop');
 
     function setMobileNav(open) {
-        if (!navToggle || !navMenu) return;
-        navToggle.classList.toggle('active', open);
-        navToggle.setAttribute('aria-expanded', String(open));
-        navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        navMenu.classList.toggle('open', open);
-        if (navOverlay) navOverlay.classList.toggle('active', open);
-        document.body.style.overflow = open ? 'hidden' : '';
+        if (!menuToggle || !siteNav) return;
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        siteNav.classList.toggle('open', open);
+        if (navBackdrop) navBackdrop.classList.toggle('active', open);
+        root.classList.toggle('nav-open', open);
     }
 
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', () => {
-            const open = !navMenu.classList.contains('open');
+    if (menuToggle && siteNav) {
+        menuToggle.addEventListener('click', () => {
+            const open = !siteNav.classList.contains('open');
             setMobileNav(open);
             if (open) {
-                const first = navMenu.querySelector('a');
-                if (first) setTimeout(() => first.focus(), 50);
+                const first = siteNav.querySelector('a');
+                if (first) setTimeout(() => first.focus(), 60);
             }
         });
-        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMobileNav(false)));
+        siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMobileNav(false)));
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+            if (e.key === 'Escape' && siteNav.classList.contains('open')) {
                 setMobileNav(false);
-                navToggle.focus();
+                menuToggle.focus();
             }
         });
+        window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => {
+            if (e.matches) setMobileNav(false);
+        });
     }
-    if (navOverlay) navOverlay.addEventListener('click', () => setMobileNav(false));
+    if (navBackdrop) navBackdrop.addEventListener('click', () => setMobileNav(false));
 
     // ==========================================
-    // 5. TYPING EFFECT
+    // 3. SECTION FADE-IN
     // ==========================================
-    const typingText = document.getElementById('typingText');
-    if (typingText) {
-        const titles = [
-            'Simulation Test Engineer',
-            'Autonomous Vehicle Tester',
-            'Embedded Systems Engineer',
-            'ISTQB Certified Tester',
-            'Web Developer & Freelancer',
-            'Engineer & Future Builder',
-            'Lifelong Learner'
-        ];
-        if (reduceMotion.matches) {
-            typingText.textContent = titles[0];
-        } else {
-            let titleIndex = 0, charIndex = 0, isDeleting = false;
-            const typeEffect = () => {
-                const current = titles[titleIndex];
-                let delay;
-                if (isDeleting) {
-                    charIndex--;
-                    delay = 40;
-                } else {
-                    charIndex++;
-                    delay = 80;
-                }
-                typingText.textContent = current.substring(0, charIndex);
-                if (!isDeleting && charIndex === current.length) {
-                    delay = 2000;
-                    isDeleting = true;
-                } else if (isDeleting && charIndex === 0) {
-                    isDeleting = false;
-                    titleIndex = (titleIndex + 1) % titles.length;
-                    delay = 450;
-                }
-                setTimeout(typeEffect, delay);
-            };
-            typeEffect();
-        }
-    }
-
-    // ==========================================
-    // 6. SCROLL REVEAL
-    // ==========================================
-    const revealEls = document.querySelectorAll('.scroll-reveal');
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
-        revealEls.forEach(el => el.classList.add('revealed'));
-    } else {
-        const revealObserver = new IntersectionObserver((entries) => {
+    const sections = document.querySelectorAll('.section');
+    if (!reduceMotion.matches && 'IntersectionObserver' in window && sections.length) {
+        root.classList.add('js-fade');
+        const fadeObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
-                const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('scroll-reveal'));
-                const delay = Math.min(Math.max(siblings.indexOf(entry.target), 0) * 80, 400);
-                setTimeout(() => entry.target.classList.add('revealed'), delay);
-                revealObserver.unobserve(entry.target);
+                entry.target.classList.add('is-visible');
+                fadeObserver.unobserve(entry.target);
             });
-        }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(el => revealObserver.observe(el));
+        }, { threshold: 0.06 });
+        sections.forEach(section => fadeObserver.observe(section));
     }
 
     // ==========================================
-    // 7. COLLAPSIBLE PANELS (education timeline, more roles)
+    // 4. READ MORE + COLLAPSIBLE ROWS
     // ==========================================
-    document.querySelectorAll('.toggle-trigger').forEach(btn => {
-        const panel = btn.nextElementSibling;
-        if (!panel || !panel.classList.contains('toggle-panel')) return;
+    document.querySelectorAll('.read-more').forEach(btn => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!panel) return;
         const label = btn.querySelector('span');
         const setOpen = (open) => {
             panel.classList.toggle('open', open);
             panel.inert = !open;
             btn.setAttribute('aria-expanded', String(open));
-            if (label && btn.dataset.labelOpen) label.textContent = open ? btn.dataset.labelOpen : btn.dataset.labelClosed;
+            if (label) label.textContent = open ? 'Read less' : 'Read more';
+        };
+        setOpen(false);
+        btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    });
+
+    document.querySelectorAll('.toggle-trigger').forEach(btn => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls')) || btn.nextElementSibling;
+        if (!panel || !panel.classList.contains('toggle-panel')) return;
+        const row = btn.closest('.edu-row');
+        const setOpen = (open) => {
+            panel.classList.toggle('open', open);
+            panel.inert = !open;
+            btn.setAttribute('aria-expanded', String(open));
+            if (row) row.classList.toggle('is-open', open);
         };
         setOpen(btn.getAttribute('aria-expanded') === 'true');
         btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
     });
 
     // ==========================================
-    // 8. TABS (experience)
+    // 5. TABS (experience, leadership route)
     // ==========================================
     document.querySelectorAll('[data-tabs]').forEach(group => {
         const tabs = [...group.querySelectorAll('[role="tab"]')];
         if (!tabs.length) return;
-        const select = (tab, focus) => {
-            tabs.forEach(t => {
-                const on = t === tab;
-                t.setAttribute('aria-selected', String(on));
-                t.tabIndex = on ? 0 : -1;
-                const panel = document.getElementById(t.getAttribute('aria-controls'));
+        const select = (index, focus) => {
+            tabs.forEach((tab, i) => {
+                const on = i === index;
+                tab.setAttribute('aria-selected', String(on));
+                tab.tabIndex = on ? 0 : -1;
+                const panel = document.getElementById(tab.getAttribute('aria-controls'));
                 if (panel) panel.hidden = !on;
             });
-            if (focus) tab.focus();
+            if (focus) tabs[index].focus();
+            group.dispatchEvent(new CustomEvent('tabchange', { detail: { index } }));
         };
+        group.selectTab = select;
         tabs.forEach((tab, i) => {
-            tab.addEventListener('click', () => select(tab));
+            tab.addEventListener('click', () => select(i));
             tab.addEventListener('keydown', (e) => {
                 const moves = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
                 let target = null;
-                if (moves[e.key]) target = tabs[(i + moves[e.key] + tabs.length) % tabs.length];
-                else if (e.key === 'Home') target = tabs[0];
-                else if (e.key === 'End') target = tabs[tabs.length - 1];
-                if (target) { e.preventDefault(); select(target, true); }
+                if (moves[e.key]) target = (i + moves[e.key] + tabs.length) % tabs.length;
+                else if (e.key === 'Home') target = 0;
+                else if (e.key === 'End') target = tabs.length - 1;
+                if (target !== null) {
+                    e.preventDefault();
+                    select(target, true);
+                }
             });
         });
-        select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+        const initial = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+        select(initial < 0 ? 0 : initial);
     });
 
     // ==========================================
-    // 9. TOAST + CLIPBOARD + SHARE
+    // 6. LEADERSHIP ROUTE (car drives to the selected waypoint)
+    // ==========================================
+    document.querySelectorAll('[data-route]').forEach(route => {
+        const road = route.querySelector('.road');
+        const trail = route.querySelector('.road-trail');
+        const car = route.querySelector('.route-car');
+        const svg = route.querySelector('.route-svg');
+        const stops = [...route.querySelectorAll('.route-stop')];
+        if (!road || !car || !svg || !stops.length || typeof road.getTotalLength !== 'function') return;
+
+        const box = svg.viewBox.baseVal;
+        const total = road.getTotalLength();
+        const stopAt = stops.map(stop => (parseFloat(stop.dataset.at) || 0) * total);
+        // The car parks just short of a waypoint so the marker doesn't cover it.
+        const parkAt = (i) => Math.max(0, stopAt[i] - 60);
+
+        stops.forEach((stop, i) => {
+            const p = road.getPointAtLength(stopAt[i]);
+            stop.style.left = `${(p.x / box.width) * 100}%`;
+            stop.style.top = `${(p.y / box.height) * 100}%`;
+        });
+
+        if (trail) trail.style.strokeDasharray = `${total} ${total}`;
+
+        let position = 0;
+        let direction = 1;
+        let frame = 0;
+        let started = false;
+
+        function place(length) {
+            const p = road.getPointAtLength(length);
+            const ahead = road.getPointAtLength(Math.min(total, length + 1));
+            const behind = road.getPointAtLength(Math.max(0, length - 1));
+            let angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
+            if (direction < 0) angle += 180;
+            car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+            if (trail) trail.style.strokeDashoffset = String(total - length);
+            position = length;
+        }
+
+        function driveTo(target) {
+            cancelAnimationFrame(frame);
+            direction = target >= position ? 1 : -1;
+            if (reduceMotion.matches) {
+                place(target);
+                return;
+            }
+            const from = position;
+            const duration = Math.min(1800, 500 + Math.abs(target - from) * 1.4);
+            const start = performance.now();
+            const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+            const step = (now) => {
+                const t = Math.min(1, (now - start) / duration);
+                place(from + (target - from) * ease(t));
+                if (t < 1) frame = requestAnimationFrame(step);
+            };
+            frame = requestAnimationFrame(step);
+        }
+
+        const selectedIndex = () => Math.max(0, stops.findIndex(s => s.getAttribute('aria-selected') === 'true'));
+        const markPassed = (index) => stops.forEach((stop, i) => stop.classList.toggle('is-passed', i < index));
+
+        route.addEventListener('tabchange', (e) => {
+            markPassed(e.detail.index);
+            if (started) driveTo(parkAt(e.detail.index));
+        });
+
+        route.querySelectorAll('[data-route-next]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (route.selectTab) route.selectTab((selectedIndex() + 1) % stops.length, true);
+            });
+        });
+
+        place(0);
+        markPassed(selectedIndex());
+
+        const begin = () => {
+            if (started) return;
+            started = true;
+            driveTo(parkAt(selectedIndex()));
+        };
+        if ('IntersectionObserver' in window) {
+            const routeObserver = new IntersectionObserver((entries) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    begin();
+                    routeObserver.disconnect();
+                }
+            }, { threshold: 0.4 });
+            routeObserver.observe(route);
+        } else {
+            begin();
+        }
+    });
+
+    // ==========================================
+    // 7. TOAST + CLIPBOARD + SHARE
     // ==========================================
     const toast = document.getElementById('toast');
     let toastTimer;
@@ -319,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 10. DIALOGS (profile drawer, project, certificate)
+    // 8. DIALOGS (project, certificate, message)
     // ==========================================
     function syncScrollLock() {
         root.classList.toggle('modal-open', !!document.querySelector('dialog[open]'));
@@ -367,42 +407,41 @@ document.addEventListener('DOMContentLoaded', () => {
         if (closer) closeDialog(closer.closest('dialog'));
     });
 
-    document.querySelectorAll('[data-drawer-link]').forEach(link => {
-        link.addEventListener('click', (e) => {
-            const target = document.querySelector(link.getAttribute('href'));
-            if (!target) return;
-            e.preventDefault();
-            closeDialog(link.closest('dialog'));
-            requestAnimationFrame(() => target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' }));
-        });
-    });
-
     // Project details
     const projectModal = document.getElementById('projectModal');
+    const coverStatus = new Map();
+
+    function showCover(slug) {
+        const cover = document.getElementById('projectModalCover');
+        if (!cover) return;
+        cover.replaceChildren();
+        cover.hidden = true;
+        if (!slug || coverStatus.get(slug) === false) return;
+        const img = new Image();
+        img.alt = '';
+        img.decoding = 'async';
+        img.addEventListener('load', () => {
+            coverStatus.set(slug, true);
+            if (projectModal && projectModal.dataset.slug === slug) cover.hidden = false;
+        }, { once: true });
+        img.addEventListener('error', () => coverStatus.set(slug, false), { once: true });
+        img.src = `images/projects/${slug}.webp`;
+        cover.appendChild(img);
+    }
 
     function openProject(card) {
         if (!card || !projectModal) return;
         const text = (selector) => (card.querySelector(selector)?.textContent || '').trim();
-        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        const setText = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        };
 
-        setText('projectModalFile', `projects/${card.dataset.slug || 'project'}.md`);
+        projectModal.dataset.slug = card.dataset.slug || '';
         setText('projectModalEyebrow', text('.project-eyebrow'));
-        setText('projectModalTitle', text('.project-title'));
+        setText('projectModalTitle', text('.project-subtitle') || text('.project-title'));
         setText('projectModalMeta', text('.project-meta'));
-
-        const cover = document.getElementById('projectModalCover');
-        if (cover) {
-            cover.replaceChildren();
-            const img = card.querySelector('.project-cover img');
-            if (img && img.naturalWidth > 0) {
-                const copy = img.cloneNode();
-                copy.loading = 'eager';
-                cover.appendChild(copy);
-            } else {
-                const icon = card.querySelector('.project-cover-icon');
-                if (icon) cover.appendChild(icon.cloneNode());
-            }
-        }
+        showCover(card.dataset.slug);
 
         const content = document.getElementById('projectModalContent');
         const more = card.querySelector('template.project-more');
@@ -413,25 +452,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const tech = document.getElementById('projectModalTech');
-        if (tech) {
-            tech.replaceChildren(...[...card.querySelectorAll('.project-tech li')].map(li => li.cloneNode(true)));
-        }
+        if (tech) tech.replaceChildren(...[...card.querySelectorAll('.project-tech li')].map(li => li.cloneNode(true)));
 
         openDialog(projectModal);
-        const body = projectModal.querySelector('.modal-body');
+        const body = projectModal.querySelector('.modal-card');
         if (body) body.scrollTop = 0;
     }
-
-    document.querySelectorAll('.project-card').forEach(card => {
-        const btn = card.querySelector('.project-open');
-        if (btn) btn.addEventListener('click', () => openProject(card));
-    });
-
-    document.querySelectorAll('[data-open-project]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            openProject(document.querySelector(`.project-card[data-slug="${btn.dataset.openProject}"]`));
-        });
-    });
 
     // Certificate viewer
     const certModal = document.getElementById('certModal');
@@ -443,96 +469,142 @@ document.addEventListener('DOMContentLoaded', () => {
             certImg.src = btn.dataset.cert;
             certImg.alt = title;
             const titleEl = document.getElementById('certModalTitle');
-            const fileEl = document.getElementById('certModalFile');
             if (titleEl) titleEl.textContent = title;
-            if (fileEl) fileEl.textContent = btn.dataset.cert.split('/').pop();
             openDialog(certModal);
         });
     });
 
     // ==========================================
-    // 11. PROJECTS CAROUSEL
+    // 9. PROJECTS COVERFLOW
     // ==========================================
-    document.querySelectorAll('[data-carousel]').forEach(carousel => {
-        const track = carousel.querySelector('.carousel-track');
-        const cards = track ? [...track.children] : [];
-        if (cards.length < 2) return;
-        const dotsWrap = carousel.querySelector('[data-dots]');
-        const count = carousel.querySelector('[data-count]');
-        const prev = carousel.querySelector('[data-prev]');
-        const next = carousel.querySelector('[data-next]');
-        let positions = 1;
-        let current = 0;
+    let coverflowGoTo = null;
 
-        const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-        const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-        const perView = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+    document.querySelectorAll('[data-coverflow]').forEach(flow => {
+        const stage = flow.querySelector('.coverflow-stage');
+        const cards = stage ? [...stage.querySelectorAll('.project-card')] : [];
+        const n = cards.length;
+        if (!n) return;
+        const dotsWrap = flow.querySelector('[data-dots]');
+        const count = flow.querySelector('[data-count]');
+        const prev = flow.querySelector('[data-prev]');
+        const next = flow.querySelector('[data-next]');
+        const titleOf = (card) => (card.querySelector('.project-title')?.textContent || '').trim();
+        let active = 0;
 
-        function goTo(index) {
-            const target = (index + positions) % positions;
-            track.scrollTo({ left: cards[target].offsetLeft - cards[0].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-        }
-
-        function update() {
-            current = Math.min(positions - 1, Math.max(0, Math.round(track.scrollLeft / step())));
-            if (dotsWrap) {
-                [...dotsWrap.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-            }
-            if (count) {
-                const visible = perView();
-                const last = Math.min(cards.length, current + visible);
-                count.textContent = visible > 1
-                    ? `${pad(current + 1)}–${pad(last)} / ${pad(cards.length)}`
-                    : `${pad(current + 1)} / ${pad(cards.length)}`;
-            }
-        }
-
-        function build() {
-            positions = Math.max(1, cards.length - perView() + 1);
-            if (dotsWrap) {
-                dotsWrap.replaceChildren();
-                for (let i = 0; i < positions; i++) {
-                    const dot = document.createElement('button');
-                    dot.type = 'button';
-                    dot.className = 'carousel-dot';
-                    dot.setAttribute('aria-label', `Go to project ${i + 1}`);
-                    dot.addEventListener('click', () => goTo(i));
-                    dotsWrap.appendChild(dot);
-                }
-            }
-            update();
-        }
-
-        let scrollTick = false;
-        track.addEventListener('scroll', () => {
-            if (scrollTick) return;
-            scrollTick = true;
-            requestAnimationFrame(() => { update(); scrollTick = false; });
-        }, { passive: true });
-
-        if (prev) prev.addEventListener('click', () => goTo(current - 1));
-        if (next) next.addEventListener('click', () => goTo(current + 1));
-        track.addEventListener('keydown', (e) => {
-            if (e.target !== track) return;
-            if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
-            if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+        const dots = cards.map((card, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'coverflow-dot';
+            dot.setAttribute('aria-label', `Show project ${i + 1}: ${titleOf(card)}`);
+            dot.addEventListener('click', () => go(i));
+            if (dotsWrap) dotsWrap.appendChild(dot);
+            return dot;
         });
+
+        function layout() {
+            const spacing = Math.min(stage.clientWidth * 0.24, 250);
+            const narrow = stage.clientWidth < 600;
+            cards.forEach((card, i) => {
+                let offset = i - active;
+                if (offset > n / 2) offset -= n;
+                if (offset < -n / 2) offset += n;
+                const abs = Math.abs(offset);
+                const scale = abs === 0 ? 1 : abs === 1 ? 0.84 : 0.7;
+                const x = offset * spacing * (abs >= 2 ? 0.9 : 1);
+                card.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px)) scale(${scale})`;
+                card.style.zIndex = String(10 - abs);
+                card.style.opacity = abs === 0 ? '1' : abs === 1 ? (narrow ? '0.3' : '0.55') : (narrow ? '0' : '0.22');
+                card.style.filter = abs === 0 ? 'none' : `saturate(0.6) brightness(${abs === 1 ? 0.8 : 0.6})`;
+                card.classList.toggle('is-active', abs === 0);
+                card.classList.toggle('is-far', abs > 2);
+                card.setAttribute('aria-hidden', String(abs !== 0));
+                card.querySelectorAll('button, a').forEach(el => { el.tabIndex = abs === 0 ? 0 : -1; });
+            });
+            dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === active)));
+            if (count) count.textContent = `${pad(active + 1)} / ${pad(n)} · ${titleOf(cards[active])}`;
+        }
+
+        function go(index, keepFocus) {
+            const hadFocus = keepFocus && cards[active].contains(document.activeElement);
+            active = (index + n) % n;
+            layout();
+            if (hadFocus) {
+                const btn = cards[active].querySelector('.project-open');
+                if (btn) btn.focus({ preventScroll: true });
+            }
+        }
+
+        coverflowGoTo = (slug) => {
+            const i = cards.findIndex(card => card.dataset.slug === slug);
+            if (i >= 0) go(i);
+            return cards[i];
+        };
+
+        let swiped = false;
+        cards.forEach((card, i) => {
+            // Capture phase: a click on a side card brings it to the front instead of opening it.
+            card.addEventListener('click', (e) => {
+                if (swiped || i !== active) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!swiped) go(i);
+                }
+            }, true);
+            const btn = card.querySelector('.project-open');
+            if (btn) btn.addEventListener('click', () => openProject(card));
+        });
+
+        if (prev) prev.addEventListener('click', () => go(active - 1));
+        if (next) next.addEventListener('click', () => go(active + 1));
+
+        stage.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1, true); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1, true); }
+        });
+
+        let startX = null;
+        let startY = null;
+        stage.addEventListener('pointerdown', (e) => {
+            swiped = false;
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+        stage.addEventListener('pointerup', (e) => {
+            if (startX === null) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            startX = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                swiped = true;
+                go(active + (dx < 0 ? 1 : -1));
+                setTimeout(() => { swiped = false; }, 0);
+            }
+        });
+        stage.addEventListener('pointercancel', () => { startX = null; });
 
         let resizeTimer;
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(build, 150);
+            resizeTimer = setTimeout(layout, 120);
         });
-        build();
+        layout();
+    });
+
+    document.querySelectorAll('[data-open-project]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const slug = trigger.dataset.openProject;
+            const card = coverflowGoTo ? coverflowGoTo(slug) : document.querySelector(`.project-card[data-slug="${slug}"]`);
+            openProject(card);
+        });
     });
 
     // ==========================================
-    // 12. OPTIONAL ASSETS (images, CV, certificates)
+    // 10. OPTIONAL ASSETS (images, CV, certificates)
     // ==========================================
     function imageFailed(img) {
         const mode = img.dataset.fallback;
-        if (mode === 'cover') img.remove();
-        else if (mode === 'hide') img.hidden = true;
+        if (mode === 'hide') img.hidden = true;
         else if (mode === 'hide-parent' && img.parentElement) img.parentElement.hidden = true;
         else if (mode === 'remove') (img.closest('figure') || img).remove();
     }
@@ -562,13 +634,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 13. PHOTO STRIP (auto-scroll, pausable)
+    // 11. PHOTO DUMP (vertical marquee, pausable)
     // ==========================================
-    const strip = document.querySelector('[data-photo-strip]');
-    if (strip) {
-        const stripTrack = strip.querySelector('.strip-track');
-        const toggle = strip.querySelector('[data-strip-toggle]');
-        const imgs = [...stripTrack.querySelectorAll('img')];
+    const dump = document.querySelector('[data-photo-dump]');
+    if (dump) {
+        const track = dump.querySelector('.photo-dump-track');
+        const toggle = dump.querySelector('[data-dump-toggle]');
+        const layoutEl = dump.closest('.passions-layout');
+        const imgs = track ? [...track.querySelectorAll('img')] : [];
 
         const settle = (img) => new Promise(resolve => {
             if (img.complete) return resolve();
@@ -577,30 +650,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         Promise.all(imgs.map(settle)).then(() => {
-            const photos = [...stripTrack.querySelectorAll('.strip-photo')].filter(fig => {
+            const photos = [...track.querySelectorAll('.dump-photo')].filter(fig => {
                 const img = fig.querySelector('img');
                 const ok = img && img.naturalWidth > 0;
                 if (!ok) fig.remove();
                 return ok;
             });
             if (!photos.length) return;
-            strip.hidden = false;
+            dump.hidden = false;
+            if (layoutEl) layoutEl.classList.add('has-photos');
 
             if (reduceMotion.matches) {
-                strip.classList.add('static');
+                dump.classList.add('static');
+                if (toggle) toggle.hidden = true;
                 return;
             }
-            // Duplicate the set so the marquee loops seamlessly.
             photos.forEach(fig => {
                 const clone = fig.cloneNode(true);
                 clone.setAttribute('aria-hidden', 'true');
-                stripTrack.appendChild(clone);
+                track.appendChild(clone);
             });
-            strip.style.setProperty('--strip-duration', `${Math.max(20, photos.length * 7)}s`);
+            dump.style.setProperty('--dump-duration', `${Math.max(24, photos.length * 8)}s`);
 
             if (toggle) {
                 toggle.addEventListener('click', () => {
-                    const paused = strip.classList.toggle('paused');
+                    const paused = dump.classList.toggle('paused');
                     toggle.setAttribute('aria-pressed', String(paused));
                     toggle.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
                     toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
@@ -610,7 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 14. CONTACT FORM (FormSubmit AJAX endpoint)
+    // 12. CONTACT FORM (FormSubmit AJAX endpoint)
     // ==========================================
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
@@ -627,6 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     btn.innerHTML = '<span>Message sent!</span><i class="fas fa-check" aria-hidden="true"></i>';
                     showToast('Thanks — your message is on its way');
                     contactForm.reset();
+                    setTimeout(() => closeDialog(contactForm.closest('dialog')), 1600);
                 })
                 .catch(() => {
                     btn.innerHTML = '<span>Error — try again</span><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>';
@@ -638,7 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 15. FOOTER YEAR
+    // 13. FOOTER YEAR
     // ==========================================
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 });

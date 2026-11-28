@@ -1,20 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-theme="light">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fbfbfd">
-    <script>
-      (function () {
-        document.documentElement.classList.remove('no-js');
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme', theme);
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#07090d' : '#fbfbfd');
-        } catch (e) {}
-      })();
-    </script>
+    <meta name="theme-color" content="#07090d">
+    <meta name="color-scheme" content="dark">
+    <script>document.documentElement.classList.remove('no-js');</script>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8420HL9C87"></script>
     <script>
@@ -50,7 +41,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Roboto+Condensed:wght@700..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
 
@@ -79,69 +70,114 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-    <div class="nav-overlay" id="navOverlay"></div>
 
-    <!-- Navigation -->
-    <header class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo" aria-label="Malek Abdelrahman — home">
-                <span class="logo-bracket">&lt;</span>M<span class="logo-dot">.</span>A<span class="logo-bracket">/&gt;</span>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a class="brand" href="#home" aria-label="Malek Abdelrahman — home">
+                <span>Malek</span> <span class="accent">Abdelrahman</span>
             </a>
-            <nav class="nav-links" id="navLinks" aria-label="Primary">
-                <a href="#about" class="nav-link">about</a>
-                <a href="#experience" class="nav-link">experience</a>
-                <a href="#projects" class="nav-link">projects</a>
-                <a href="#skills" class="nav-link">skills</a>
-                <a href="#education" class="nav-link">education</a>
-                <a href="#passions" class="nav-link">passions</a>
-                <a href="#contact" class="nav-link">contact</a>
+            <nav class="site-nav" id="siteNav" aria-label="Primary">
+                <a class="nav-link" href="#home">Home</a>
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#projects">Projects</a>
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#experience">Experience</a>
+                <a class="nav-link" href="#education">Education</a>
+                <a class="nav-link" href="#certifications">Certifications</a>
+                <a class="nav-link" href="#leadership">Leadership</a>
+                <a class="nav-link" href="#passions">Passions</a>
+                <a class="nav-link" href="#contact">Contact</a>
             </nav>
-            <div class="nav-actions">
-                <button class="profile-btn" type="button" data-open-dialog="profileDrawer" aria-haspopup="dialog">
-                    <img src="images/profile-photo.jpg" alt="" width="28" height="28">
-                    <span>Profile</span>
-                </button>
-                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
-                    <i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i>
-                    <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>
-                    <span class="theme-label">theme: <span class="theme-value" data-theme-label>"light"</span></span>
-                </button>
-                <a href="files/Malek-Abdelrahman-CV.pdf" class="btn btn-primary btn-sm nav-cv" download data-asset>
-                    <i class="fas fa-download" aria-hidden="true"></i><span>CV</span>
-                </a>
-                <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </header>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <!-- Profile sidebar: fades in once the hero has scrolled away (wide screens) -->
+    <aside class="profile-sidebar" id="profileSidebar" aria-label="Profile summary">
+        <div class="sidebar-inner">
+            <div class="avatar sidebar-avatar">
+                <img src="images/profile-photo.jpg" alt="" width="640" height="640" loading="lazy">
+                <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <p class="sidebar-name">Malek Abdelrahman</p>
+            <p class="sidebar-role">Software Development Engineer</p>
+
+            <div class="sidebar-orgs">
+                <a class="org-chip" href="#experience">
+                    <span class="org-logo"><img src="images/png-transparent-gm-logo-thumbnail.png" alt="" width="360" height="240" loading="lazy"></span>
+                    <span class="org-chip-text"><strong>METI · GM</strong><small>Simulation testing</small></span>
+                </a>
+                <a class="org-chip" href="#education">
+                    <span class="org-logo org-logo-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                    <span class="org-chip-text"><strong>Ain Shams</strong><small>B.Sc. Computer &amp; Systems</small></span>
+                </a>
+            </div>
+
+            <dl class="sidebar-info">
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:malek345abdelrhman@gmail.com">malek345abdelrhman@gmail.com</a></dd>
+                </div>
+                <div>
+                    <dt>Phone</dt>
+                    <dd><a href="tel:+201006399425">(+20) 100 639 9425</a></dd>
+                </div>
+                <div>
+                    <dt>Location</dt>
+                    <dd>Cairo, Egypt · Remote</dd>
+                </div>
+            </dl>
+
+            <div class="sidebar-actions">
+                <a class="btn btn-primary btn-sm btn-block" href="files/Malek-Abdelrahman-CV.pdf" download data-asset><i class="fas fa-download" aria-hidden="true"></i><span>Download CV</span></a>
+                <a class="btn btn-dark btn-sm btn-block" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+                <a class="btn btn-dark btn-sm btn-block" href="https://github.com/Malek-Abdelrahman-Hassan" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+            </div>
+
+            <p class="sidebar-badge"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</p>
+        </div>
+    </aside>
+
+    <!-- Profile bar: the same idea on tablets and phones -->
+    <aside class="profile-bar" id="profileBar" aria-label="Profile summary">
+        <div class="avatar profile-bar-avatar">
+            <img src="images/profile-photo.jpg" alt="" width="640" height="640" loading="lazy">
+            <span class="status-dot" aria-hidden="true"></span>
+        </div>
+        <div class="profile-bar-text">
+            <strong>Malek Abdelrahman</strong>
+            <small>Software Development Engineer</small>
+        </div>
+        <div class="profile-bar-actions">
+            <a class="icon-btn" href="mailto:malek345abdelrhman@gmail.com" aria-label="Email Malek"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a class="icon-btn icon-btn-accent" href="files/Malek-Abdelrahman-CV.pdf" download data-asset aria-label="Download CV"><i class="fas fa-download" aria-hidden="true"></i></a>
+        </div>
+    </aside>
 
     <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="hero" data-nav="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <p class="hero-eyebrow reveal-up">engineering portfolio</p>
-                <h1 class="hero-name reveal-up" style="animation-delay: 0.08s">
-                    <span class="name-first">Malek</span>
-                    <span class="name-highlight">Abdelrahman</span>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow hero-in">Engineering portfolio</p>
+                <h1 class="hero-name hero-in" style="--d: 0.06s">
+                    <span>Malek</span>
+                    <span class="accent">Abdelrahman</span>
                 </h1>
-                <p class="hero-role reveal-up" style="animation-delay: 0.16s">Software Development Engineer</p>
-                <p class="hero-accent reveal-up" style="animation-delay: 0.22s">
-                    Building and validating safety-critical automotive software — from embedded RTOS kernels to autonomous-driving simulation.
-                </p>
-                <div class="hero-title-wrapper reveal-up" style="animation-delay: 0.28s">
-                    <div class="typing-container" aria-hidden="true">
-                        <span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span>
-                    </div>
-                </div>
-                <p class="hero-description reveal-up" style="animation-delay: 0.34s">
+                <p class="hero-role hero-in" style="--d: 0.12s">Software Development Engineer</p>
+                <p class="hero-accent hero-in" style="--d: 0.18s">Building and validating safety-critical automotive software — from embedded RTOS kernels to autonomous-driving simulation.</p>
+                <p class="hero-text hero-in" style="--d: 0.24s">
                     Software engineer by craft, builder at heart. I engineer reliable, safety-critical
                     systems — and I'm driven to keep learning, applying, and building businesses that
                     make a real impact.
                 </p>
-                <ul class="hero-pills reveal-up" style="animation-delay: 0.4s" aria-label="Focus areas">
+                <ul class="pill-list hero-in" style="--d: 0.3s" aria-label="Focus areas">
                     <li>Autonomous Vehicles</li>
                     <li>Simulation Testing</li>
                     <li>Embedded C/C++</li>
@@ -149,215 +185,128 @@
                     <li>Python Automation</li>
                     <li>AI-Assisted Testing</li>
                 </ul>
-                <div class="hero-cta reveal-up" style="animation-delay: 0.46s">
-                    <a href="files/Malek-Abdelrahman-CV.pdf" class="btn btn-primary" download data-asset>
-                        <i class="fas fa-download" aria-hidden="true"></i>
-                        <span>Download CV</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" class="btn btn-outline">
-                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://malek-abdelrahman-hassan.github.io/MalekLearns/" target="_blank" rel="noopener" class="btn btn-soft">
-                        <i class="fas fa-book-open" aria-hidden="true"></i>
-                        <span>MalekLearns</span>
-                    </a>
+                <div class="hero-actions hero-in" style="--d: 0.36s">
+                    <a class="btn btn-primary" href="files/Malek-Abdelrahman-CV.pdf" download data-asset><i class="fas fa-download" aria-hidden="true"></i><span>Download CV</span></a>
+                    <a class="btn btn-primary" href="#contact"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Get in touch</span></a>
+                    <a class="btn btn-dark" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
                 </div>
-                <div class="hero-status reveal-up" style="animation-delay: 0.52s">
+                <p class="availability hero-in" style="--d: 0.42s">
                     <span class="status-dot" aria-hidden="true"></span>
-                    <span class="status-label">availability</span>
-                    <span class="status-value">Open to new opportunities</span>
-                    <span class="status-sep" aria-hidden="true">·</span>
-                    <span class="status-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Cairo, Egypt · Remote</span>
-                </div>
+                    <span class="availability-label">Availability</span>
+                    <span>Open to new opportunities · Cairo, Egypt · Remote</span>
+                </p>
             </div>
-            <div class="hero-visual reveal-up" style="animation-delay: 0.3s">
-                <div class="profile-frame">
-                    <div class="profile-orb" aria-hidden="true"></div>
-                    <div class="profile-image-wrapper">
-                        <img src="images/profile-photo.jpg" alt="Portrait of Malek Abdelrahman" class="profile-image" width="640" height="640">
-                    </div>
-                    <div class="float-chip chip-istqb"><i class="fas fa-certificate" aria-hidden="true"></i><span>ISTQB CTFL</span></div>
-                    <div class="float-chip chip-ieee"><i class="fas fa-file-lines" aria-hidden="true"></i><span>IEEE NILES '24</span></div>
-                    <div class="float-chip chip-builder"><i class="fas fa-rocket" aria-hidden="true"></i><span>Builder</span></div>
+
+            <div class="hero-profile hero-in" style="--d: 0.2s">
+                <div class="avatar hero-avatar">
+                    <img src="images/profile-photo.jpg" alt="Portrait of Malek Abdelrahman" width="640" height="640">
+                    <span class="status-dot" aria-hidden="true"></span>
+                </div>
+                <div class="hero-orgs">
+                    <a class="org-card" href="#experience">
+                        <span class="org-logo"><img src="images/png-transparent-gm-logo-thumbnail.png" alt="General Motors logo" width="360" height="240"></span>
+                        <span class="org-card-text">
+                            <span class="org-card-top"><strong>Micro Engineering Tech</strong><em>Client · GM</em></span>
+                            <small>Simulation Test Engineer – Autonomous Vehicles</small>
+                        </span>
+                    </a>
+                    <a class="org-card" href="#education">
+                        <span class="org-logo org-logo-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                        <span class="org-card-text">
+                            <span class="org-card-top"><strong>Ain Shams University</strong><em>Cairo</em></span>
+                            <small>B.Sc. Computer &amp; Systems Engineering</small>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>
+        <a class="scroll-hint" href="#about">
+            <span>Scroll to explore</span>
+            <span class="scroll-hint-chevrons" aria-hidden="true"><i class="fas fa-chevron-down"></i><i class="fas fa-chevron-down"></i></span>
+        </a>
     </section>
 
     <!-- About -->
-    <section class="section about" id="about" data-nav="about">
-        <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;about /&gt;</p>
-                <h2 class="section-title">From fault-tolerant kernels to <span class="hl">self-driving cars</span><span class="accent-dot">.</span></h2>
-            </header>
-            <div class="about-content">
-                <div class="about-text scroll-reveal">
+    <section class="section about" id="about">
+        <div class="container about-grid">
+            <aside class="highlights-card" aria-labelledby="highlightsTitle">
+                <span class="corner corner-tl" aria-hidden="true"></span>
+                <span class="corner corner-br" aria-hidden="true"></span>
+                <div class="highlights-head">
+                    <h3 id="highlightsTitle">Key highlights</h3>
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                </div>
+                <ol class="highlights">
+                    <li><a href="#experience"><span class="hl-num">01</span><span class="hl-text">Testing <strong>POC</strong> on a <strong>General Motors</strong> autonomous-vehicle program</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#experience"><span class="hl-num">02</span><span class="hl-text"><strong>500+</strong> scenario-driven test cases &amp; maintenance fixes</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#certifications"><span class="hl-num">03</span><span class="hl-text"><strong>IEEE</strong> publication — NILES 2024</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#projects" data-open-project="autosar-os"><span class="hl-num">04</span><span class="hl-text">Siemens-sponsored <strong>AUTOSAR OS</strong> — Grade A</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#certifications"><span class="hl-num">05</span><span class="hl-text"><strong>ISTQB</strong> Certified Tester — Foundation Level</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#leadership"><span class="hl-num">06</span><span class="hl-text">Led <strong>20</strong> student activities &amp; a <strong>70</strong>-member PR team</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+                </ol>
+            </aside>
+
+            <div class="about-copy">
+                <p class="eyebrow">About me</p>
+                <h2 class="section-title">From fault&#8209;tolerant kernels to <span class="accent">self&#8209;driving cars</span>.</h2>
+                <div class="about-text">
                     <p class="about-lead">Have you ever wondered what keeps modern vehicles running safely and reliably — even under extreme conditions?</p>
                     <p>I'm a <strong>Software Development Engineer</strong> specializing in automotive software, embedded systems, and system testing — driven by curiosity, precision, and the challenge of turning complex ideas into reliable, safety-critical systems.</p>
                     <p>My journey began at <strong>Ain Shams University</strong>, where I earned my B.Sc. in Computer &amp; Systems Engineering and completed a <strong>Siemens-sponsored thesis</strong> on a fault-tolerant AUTOSAR OS for multicore platforms — work that became my first <strong>IEEE publication</strong> at NILES 2024.</p>
-                    <p>Today I'm a <strong>Simulation Test Engineer</strong> at Micro Engineering Tech Inc. on a <strong>General Motors</strong> autonomous-vehicle program. I lead day-to-day test delivery for a group of testers, build reproducible simulation scenarios from real-world driving data, and use AI tools to make testing faster without lowering the bar.</p>
-                    <p>But I'm not just an engineer. Years of <strong>leading teams</strong> taught me to think in people, products, and impact — and I'm equally driven by <strong>business and entrepreneurship</strong>. My goal: keep growing into someone who builds great companies, not just great code.</p>
-                </div>
-                <div class="about-card scroll-reveal">
-                    <div class="window terminal-window">
-                        <div class="window-bar">
-                            <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                            <span class="window-title">malek@portfolio:~</span>
-                        </div>
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span><span class="command">cat about.json</span></div>
-<pre class="terminal-output"><span class="j-p">{</span>
-  <span class="j-k">"name"</span><span class="j-p">:</span> <span class="j-s">"Malek Abdelrahman Hassan"</span><span class="j-p">,</span>
-  <span class="j-k">"role"</span><span class="j-p">:</span> <span class="j-s">"Software Development Engineer"</span><span class="j-p">,</span>
-  <span class="j-k">"current"</span><span class="j-p">:</span> <span class="j-s">"Simulation Test Engineer – AV"</span><span class="j-p">,</span>
-  <span class="j-k">"company"</span><span class="j-p">:</span> <span class="j-s">"Micro Engineering Tech Inc."</span><span class="j-p">,</span>
-  <span class="j-k">"client"</span><span class="j-p">:</span> <span class="j-s">"General Motors (GM)"</span><span class="j-p">,</span>
-  <span class="j-k">"location"</span><span class="j-p">:</span> <span class="j-s">"Cairo, Egypt · Remote"</span><span class="j-p">,</span>
-  <span class="j-k">"focus"</span><span class="j-p">: [</span>
-    <span class="j-s">"Simulation-Based Validation"</span><span class="j-p">,</span>
-    <span class="j-s">"AI-Assisted Testing"</span><span class="j-p">,</span>
-    <span class="j-s">"Autonomous Vehicle Testing"</span><span class="j-p">,</span>
-    <span class="j-s">"Embedded Systems &amp; AUTOSAR"</span><span class="j-p">,</span>
-    <span class="j-s">"Team Leadership"</span>
-  <span class="j-p">],</span>
-  <span class="j-k">"education"</span><span class="j-p">:</span> <span class="j-s">"B.Sc. Computer &amp; Systems Eng."</span><span class="j-p">,</span>
-  <span class="j-k">"certifications"</span><span class="j-p">: [</span><span class="j-s">"ISTQB CTFL"</span><span class="j-p">],</span>
-  <span class="j-k">"publications"</span><span class="j-p">:</span> <span class="j-n">1</span><span class="j-p">,</span>
-  <span class="j-k">"passion"</span><span class="j-p">:</span> <span class="j-s">"Reliable systems &amp; great teams"</span>
-<span class="j-p">}</span></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vision -->
-    <section class="section vision band" id="vision" data-nav="about">
-        <div class="container">
-            <header class="section-head center scroll-reveal">
-                <p class="eyebrow">&lt;vision /&gt;</p>
-                <h2 class="section-title">Engineering <span class="vision-x">&times;</span> <span class="hl">Business</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">
-                    I'm building a future at the intersection of <strong class="eng-text">deep engineering</strong> and
-                    <strong class="biz-text">entrepreneurship</strong>: systems that work flawlessly, and businesses that turn
-                    that engineering into real impact. Keep learning, keep applying, keep building.
-                </p>
-            </header>
-            <div class="vision-pillars">
-                <article class="vision-pillar pillar-eng scroll-reveal">
-                    <div class="pillar-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
-                    <h3 class="pillar-title">The Engineer</h3>
-                    <p class="pillar-text">Solving hard, safety-critical problems with precision — embedded systems, AUTOSAR, simulation, and rigorous testing built to earn trust under pressure.</p>
-                </article>
-                <article class="vision-pillar pillar-biz scroll-reveal">
-                    <div class="pillar-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
-                    <h3 class="pillar-title">The Builder</h3>
-                    <p class="pillar-text">Leading people and shipping outcomes — thinking in products, value, and impact, and eager to build businesses of my own.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section class="section experience" id="experience" data-nav="experience">
-        <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;experience /&gt;</p>
-                <h2 class="section-title">Testing the cars <span class="hl">that drive themselves</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">Simulation testing, team coordination, and release support for autonomous-driving features on a General Motors program.</p>
-            </header>
-
-            <div class="xp" data-tabs>
-                <div class="xp-side scroll-reveal">
-                    <div class="xp-tabs" role="tablist" aria-label="Roles">
-                        <button class="xp-tab" type="button" role="tab" id="xp-tab-1" aria-controls="xp-panel-1" aria-selected="true">
-                            <span class="xp-num">01</span>
-                            <span class="xp-tab-text"><strong>METI · GM program</strong><small>Simulation testing · Remote</small></span>
-                        </button>
-                    </div>
-                    <div class="xp-stats">
-                        <div class="xp-stat"><span class="xp-stat-num">500+</span><span class="xp-stat-label">scenario-driven test cases &amp; maintenance fixes</span></div>
-                        <div class="xp-stat"><span class="xp-stat-num">POC</span><span class="xp-stat-label">testing point of contact for a group of testers</span></div>
-                        <div class="xp-stat"><span class="xp-stat-num">AI</span><span class="xp-stat-label">AI-assisted testing workflows</span></div>
-                    </div>
-                </div>
-
-                <div class="xp-panels scroll-reveal">
-                    <article class="xp-panel window" role="tabpanel" id="xp-panel-1" aria-labelledby="xp-tab-1" tabindex="0">
-                        <div class="window-bar">
-                            <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                            <span class="window-title">experience/meti-gm.md</span>
-                        </div>
-                        <div class="xp-body">
-                            <p class="xp-eyebrow">Current role</p>
-                            <h3 class="xp-title">Simulation Test Engineer – Autonomous Vehicles</h3>
-                            <p class="xp-company"><i class="fas fa-building" aria-hidden="true"></i> Micro Engineering Tech Inc. <span class="xp-client">Client: General Motors (GM)</span></p>
-                            <div class="xp-meta">
-                                <span><i class="far fa-calendar" aria-hidden="true"></i> Oct 2024 — Present</span>
-                                <span><i class="fas fa-globe" aria-hidden="true"></i> Remote</span>
+                    <div class="about-more" id="aboutMore">
+                        <div>
+                            <p>Today I'm a <strong>Simulation Test Engineer</strong> at Micro Engineering Tech Inc. on a <strong>General Motors</strong> autonomous-vehicle program. I lead day-to-day test delivery for a group of testers, build reproducible simulation scenarios from real-world driving data, and use AI tools to make testing faster without lowering the bar.</p>
+                            <p>But I'm not just an engineer. Years of <strong>leading teams</strong> taught me to think in people, products, and impact — and I'm equally driven by <strong>business and entrepreneurship</strong>. My goal: keep growing into someone who builds great companies, not just great code.</p>
+                            <div class="about-duo">
+                                <div class="duo-item">
+                                    <span class="duo-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                                    <div>
+                                        <h4>The Engineer</h4>
+                                        <p>Solving hard, safety-critical problems with precision — embedded systems, AUTOSAR, simulation, and rigorous testing built to earn trust under pressure.</p>
+                                    </div>
+                                </div>
+                                <div class="duo-item">
+                                    <span class="duo-icon"><i class="fas fa-rocket" aria-hidden="true"></i></span>
+                                    <div>
+                                        <h4>The Builder</h4>
+                                        <p>Leading people and shipping outcomes — thinking in products, value, and impact, and eager to build businesses of my own.</p>
+                                    </div>
+                                </div>
                             </div>
-                            <ul class="xp-details">
-                                <li><span class="detail-tag">Lead</span>Serve as the testing point of contact (POC), coordinating priorities, tracking progress, and overseeing day-to-day test delivery across a high-volume backlog and a group of testers.</li>
-                                <li><span class="detail-tag">Coach</span>Evaluate tester performance and provide hands-on coaching, knowledge sharing, and technical troubleshooting support to strengthen testing skills, resolve blockers, and improve execution quality.</li>
-                                <li><span class="detail-tag">AI</span>Apply AI tools to enhance testing workflows, combining AI-assisted methods with simulation-testing expertise to support efficient, high-quality test delivery.</li>
-                                <li><span class="detail-tag">Design</span>Design and execute system, functional, and regression tests for autonomous-driving features, translating requirements and real-world use cases into structured test plans and clear acceptance criteria.</li>
-                                <li><span class="detail-tag">Simulate</span>Develop reproducible simulation scenarios using real-world driving data, operational design domain (ODD) definitions, and coverage matrices; automate scenario generation using internal Python-based frameworks and command-line tools.</li>
-                                <li><span class="detail-tag">Execute</span>Execute and monitor test suites across multiple environments, coordinate defect triage and issue tracking with cross-functional stakeholders, and communicate test results to support release-readiness decisions.</li>
-                                <li><span class="detail-tag">Delivered</span>500+ scenario-driven test cases and maintenance fixes, supporting autonomous-driving feature validation, regression prevention, and reliable release cycles.</li>
-                            </ul>
-                            <p class="xp-skills-title">// core skills</p>
-                            <ul class="tag-list" aria-label="Core skills">
-                                <li>AI-Assisted Testing</li>
-                                <li>Simulation-Based Validation</li>
-                                <li>Test Planning &amp; Management</li>
-                                <li>Tester Coaching &amp; Evaluation</li>
-                                <li>Python Scripting</li>
-                                <li>Test Automation</li>
-                                <li>Scenario-Based Test Design</li>
-                                <li>System, Functional &amp; Regression Testing</li>
-                                <li>Requirements Analysis</li>
-                                <li>Defect Triage</li>
-                                <li>Backlog Management</li>
-                                <li>Jira</li>
-                                <li>Technical Documentation</li>
-                                <li>Cross-Functional Collaboration</li>
-                            </ul>
                         </div>
-                    </article>
+                    </div>
                 </div>
+                <button class="read-more" type="button" aria-expanded="false" aria-controls="aboutMore">
+                    <span>Read more</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </section>
 
     <!-- Projects -->
-    <section class="section projects band" id="projects" data-nav="projects">
+    <section class="section projects" id="projects">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;projects /&gt;</p>
-                <h2 class="section-title">From ideas to <span class="hl">working systems</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">Automotive, embedded, hardware, and web projects — from a published multicore RTOS to client websites.</p>
+            <header class="section-head">
+                <p class="eyebrow">Projects</p>
+                <h2 class="section-title">From ideas to <span class="accent">working systems</span>.</h2>
+                <p class="section-lead">Automotive, embedded, hardware, and web projects — from a published multicore RTOS to client websites.</p>
             </header>
 
-            <div class="carousel scroll-reveal" data-carousel>
-                <div class="carousel-track" tabindex="0" role="region" aria-label="Projects carousel. Use the left and right arrow keys to browse.">
+            <div class="coverflow" data-coverflow>
+                <div class="coverflow-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects. Use the left and right arrow keys to browse.">
 
-                    <article class="project-card featured" data-slug="autosar-os">
-                        <div class="project-cover">
-                            <img src="images/projects/autosar-os.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-award project-cover-icon" aria-hidden="true"></i>
+                    <article class="project-card" data-slug="autosar-os">
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-award" aria-hidden="true"></i></span>
                             <span class="project-badge">Featured</span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Graduation Project · IEEE Published</p>
-                            <h3 class="project-title">Fault-Tolerant AUTOSAR OS for Multicore Platforms</h3>
-                            <p class="project-meta">Ain Shams University · 2024 · Sponsored by Siemens EDA · Grade A</p>
-                            <p class="project-summary">A robust real-time multicore OS for automotive software, built for reliability through fault tolerance and safe resource sharing.</p>
-                            <ul class="project-tech"><li>TriCore TC387</li><li>AUTOSAR OS</li><li>C</li><li>Python</li><li>Jinja2</li><li>Unity-C</li><li>TestLink</li><li>Jira</li></ul>
-                            <button class="btn btn-primary btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Graduation project · IEEE</p>
+                        <h3 class="project-title">AUTOSAR OS</h3>
+                        <p class="project-subtitle">Fault-Tolerant AUTOSAR OS for Multicore Platforms</p>
+                        <p class="project-meta">Ain Shams University · 2024 · Sponsored by Siemens EDA · Grade A</p>
+                        <p class="project-summary">A robust real-time multicore OS for automotive software, built for reliability through fault tolerance and safe resource sharing.</p>
+                        <ul class="chips project-tech"><li>TriCore TC387</li><li>AUTOSAR OS</li><li>C</li><li>Python</li><li>Jinja2</li><li>Unity-C</li><li>TestLink</li><li>Jira</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>A real-time multicore operating system for automotive software, designed to stay reliable under faults while sharing resources safely between cores. The work became the IEEE paper <strong>MCS-FT</strong>, presented at NILES 2024 (Giza, Egypt).</p>
                             <ul>
@@ -374,18 +323,16 @@
                     </article>
 
                     <article class="project-card" data-slug="voice-over-portfolios">
-                        <div class="project-cover">
-                            <img src="images/projects/voice-over-portfolios.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-microphone-lines project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-microphone-lines" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Freelance · Client Web Work</p>
-                            <h3 class="project-title">Voice-Over Artist Portfolios</h3>
-                            <p class="project-meta">Freelance web developer · Bilingual EN/AR</p>
-                            <p class="project-summary">Bilingual portfolio sites for professional voice-over artists — demo players, services, testimonials, and quote requests.</p>
-                            <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li><li>UI/UX</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Freelance · Client web work</p>
+                        <h3 class="project-title">Voice-Over Sites</h3>
+                        <p class="project-subtitle">Voice-Over Artist Portfolios</p>
+                        <p class="project-meta">Freelance web developer · Bilingual EN/AR</p>
+                        <p class="project-summary">Bilingual portfolio sites for professional voice-over artists — demo players, services, testimonials, and quote requests.</p>
+                        <ul class="chips project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li><li>UI/UX</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>Designed and developed portfolio websites for professional voice-over artists, built to turn visitors into clients.</p>
                             <ul>
@@ -396,29 +343,27 @@
                             </ul>
                             <div class="modal-links">
                                 <a class="btn btn-primary btn-sm" href="https://salmahassanvoice.com/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Salma Hassan</a>
-                                <a class="btn btn-outline btn-sm" href="https://nohayounis.github.io/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Noha Younis</a>
+                                <a class="btn btn-dark btn-sm" href="https://nohayounis.github.io/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Noha Younis</a>
                             </div>
                         </template>
                     </article>
 
                     <article class="project-card" data-slug="portfolio">
-                        <div class="project-cover">
-                            <img src="images/projects/portfolio.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-laptop-code project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Personal Project</p>
-                            <h3 class="project-title">More Than a Paper CV</h3>
-                            <p class="project-meta">malek.codes · 2026</p>
-                            <p class="project-summary">The site you're reading: a Code Studio theme in light and dark, hand-built with zero dependencies.</p>
-                            <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Accessibility</li><li>GitHub Pages</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Personal project</p>
+                        <h3 class="project-title">malek.codes</h3>
+                        <p class="project-subtitle">More Than a Paper CV</p>
+                        <p class="project-meta">This portfolio · 2026</p>
+                        <p class="project-summary">The site you're reading: hand-built and dependency-free, with a profile sidebar that follows you once you leave the hero.</p>
+                        <ul class="chips project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Accessibility</li><li>GitHub Pages</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>My portfolio, designed and built by hand as an engineering project in itself.</p>
                             <ul>
-                                <li>Light and dark themes from one token system, following your system setting and remembering your choice.</li>
-                                <li>Carousel, dialogs, accordions, tabs, and a profile drawer in plain JavaScript.</li>
+                                <li>A profile sidebar that appears on its own once you scroll past the hero — no buttons to find.</li>
+                                <li>Coverflow carousel, tabs, accordions, dialogs, and a route map in plain JavaScript.</li>
                                 <li>Keyboard support, focus management, and reduced-motion support.</li>
                                 <li>Static and fast on GitHub Pages — no build step, no framework.</li>
                             </ul>
@@ -429,18 +374,16 @@
                     </article>
 
                     <article class="project-card" data-slug="maleklearns">
-                        <div class="project-cover">
-                            <img src="images/projects/maleklearns.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-book-open project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Personal Project · Learning in Public</p>
-                            <h3 class="project-title">MalekLearns</h3>
-                            <p class="project-meta">Open learning hub · 2026</p>
-                            <p class="project-summary">An open notebook of book summaries and course recaps — chapter-by-chapter takeaways anyone can learn from.</p>
-                            <ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Content Design</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Personal project · Learning in public</p>
+                        <h3 class="project-title">MalekLearns</h3>
+                        <p class="project-subtitle">MalekLearns — an open notebook</p>
+                        <p class="project-meta">Open learning hub · 2026</p>
+                        <p class="project-summary">An open notebook of book summaries and course recaps — chapter-by-chapter takeaways anyone can learn from.</p>
+                        <ul class="chips project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Content Design</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>Everything I read and study gets distilled into clear, practical summaries, so others can learn alongside me.</p>
                             <ul>
@@ -450,24 +393,22 @@
                             </ul>
                             <div class="modal-links">
                                 <a class="btn btn-primary btn-sm" href="https://malek-abdelrahman-hassan.github.io/MalekLearns/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit MalekLearns</a>
-                                <a class="btn btn-outline btn-sm" href="https://github.com/Malek-Abdelrahman-Hassan/MalekLearns" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                                <a class="btn btn-dark btn-sm" href="https://github.com/Malek-Abdelrahman-Hassan/MalekLearns" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </template>
                     </article>
 
                     <article class="project-card" data-slug="encryption-tool">
-                        <div class="project-cover">
-                            <img src="images/projects/encryption-tool.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-shield-halved project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Security · Desktop App</p>
-                            <h3 class="project-title">Encryption / Decryption Tool</h3>
-                            <p class="project-meta">Python desktop application</p>
-                            <p class="project-summary">Encrypt and decrypt with a shared key, and sign and verify with private/public certificates — all from one GUI.</p>
-                            <ul class="project-tech"><li>Python</li><li>Cryptography</li><li>GUI</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Security · Desktop app</p>
+                        <h3 class="project-title">Crypto Tool</h3>
+                        <p class="project-subtitle">Encryption / Decryption Tool</p>
+                        <p class="project-meta">Python desktop application</p>
+                        <p class="project-summary">Encrypt and decrypt with a shared key, and sign and verify with private/public certificates — all from one GUI.</p>
+                        <ul class="chips project-tech"><li>Python</li><li>Cryptography</li><li>GUI</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>A desktop application that brings everyday cryptographic operations into one interactive tool.</p>
                             <ul>
@@ -479,18 +420,16 @@
                     </article>
 
                     <article class="project-card" data-slug="cpu-scheduler">
-                        <div class="project-cover">
-                            <img src="images/projects/cpu-scheduler.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-clock-rotate-left project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Operating Systems · Desktop App</p>
-                            <h3 class="project-title">CPU Scheduler Simulator</h3>
-                            <p class="project-meta">JavaFX desktop application</p>
-                            <p class="project-summary">Simulates FCFS, SJF, Round-Robin, and Priority scheduling with a live CPU-like simulator and a real-time Gantt chart.</p>
-                            <ul class="project-tech"><li>Java</li><li>JavaFX</li><li>Algorithms</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Operating systems · Desktop app</p>
+                        <h3 class="project-title">CPU Scheduler</h3>
+                        <p class="project-subtitle">CPU Scheduler Simulator</p>
+                        <p class="project-meta">JavaFX desktop application</p>
+                        <p class="project-summary">Simulates FCFS, SJF, Round-Robin, and Priority scheduling with a live CPU-like simulator and a real-time Gantt chart.</p>
+                        <ul class="chips project-tech"><li>Java</li><li>JavaFX</li><li>Algorithms</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>A desktop application that makes CPU scheduling visible.</p>
                             <ul>
@@ -502,18 +441,16 @@
                     </article>
 
                     <article class="project-card" data-slug="autosar-mcal-drivers">
-                        <div class="project-cover">
-                            <img src="images/projects/autosar-mcal-drivers.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-memory project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-memory" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Embedded · AUTOSAR</p>
-                            <h3 class="project-title">AUTOSAR MCAL &amp; ECUAL Drivers</h3>
-                            <p class="project-meta">TM4C microcontroller</p>
-                            <p class="project-summary">A layered AUTOSAR-style driver stack: MCAL (DIO, Port, GPT), ECUAL (LED, Button), and a scheduler service layer.</p>
-                            <ul class="project-tech"><li>C</li><li>AUTOSAR</li><li>TM4C</li><li>Embedded</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Embedded · AUTOSAR</p>
+                        <h3 class="project-title">MCAL Drivers</h3>
+                        <p class="project-subtitle">AUTOSAR MCAL &amp; ECUAL Drivers</p>
+                        <p class="project-meta">TM4C microcontroller</p>
+                        <p class="project-summary">A layered AUTOSAR-style driver stack: MCAL (DIO, Port, GPT), ECUAL (LED, Button), and a scheduler service layer.</p>
+                        <ul class="chips project-tech"><li>C</li><li>AUTOSAR</li><li>TM4C</li><li>Embedded</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>A driver stack for TM4C microcontrollers that follows the AUTOSAR layered architecture.</p>
                             <ul>
@@ -525,18 +462,16 @@
                     </article>
 
                     <article class="project-card" data-slug="apb-bus">
-                        <div class="project-cover">
-                            <img src="images/projects/apb-bus.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-network-wired project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Hardware · RTL Design</p>
-                            <h3 class="project-title">APB Bus with UART &amp; GPIO</h3>
-                            <p class="project-meta">SystemVerilog</p>
-                            <p class="project-summary">A synthesizable APB bus connected to a UART controller for serial-to-parallel conversion, plus a GPIO controller.</p>
-                            <ul class="project-tech"><li>SystemVerilog</li><li>APB</li><li>UART</li><li>GPIO</li><li>RTL</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Hardware · RTL design</p>
+                        <h3 class="project-title">APB Bus</h3>
+                        <p class="project-subtitle">APB Bus with UART &amp; GPIO</p>
+                        <p class="project-meta">SystemVerilog</p>
+                        <p class="project-summary">A synthesizable APB bus connected to a UART controller for serial-to-parallel conversion, plus a GPIO controller.</p>
+                        <ul class="chips project-tech"><li>SystemVerilog</li><li>APB</li><li>UART</li><li>GPIO</li><li>RTL</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>Synthesizable RTL for a small peripheral subsystem.</p>
                             <ul>
@@ -547,18 +482,16 @@
                     </article>
 
                     <article class="project-card" data-slug="door-locker">
-                        <div class="project-cover">
-                            <img src="images/projects/door-locker.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-lock project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-lock" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Embedded · ATmega</p>
-                            <h3 class="project-title">Door Locker Security System</h3>
-                            <p class="project-meta">ATmega microcontroller</p>
-                            <p class="project-summary">Password-based door unlocking with a full driver set: GPIO, keypad, LCD, timer, UART, I2C, EEPROM, buzzer, and DC motor.</p>
-                            <ul class="project-tech"><li>C</li><li>ATmega</li><li>I2C</li><li>UART</li><li>EEPROM</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Embedded · ATmega</p>
+                        <h3 class="project-title">Door Locker</h3>
+                        <p class="project-subtitle">Door Locker Security System</p>
+                        <p class="project-meta">ATmega microcontroller</p>
+                        <p class="project-summary">Password-based door unlocking with a full driver set: GPIO, keypad, LCD, timer, UART, I2C, EEPROM, buzzer, and DC motor.</p>
+                        <ul class="chips project-tech"><li>C</li><li>ATmega</li><li>I2C</li><li>UART</li><li>EEPROM</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>An embedded system that unlocks a door with a password.</p>
                             <ul>
@@ -568,18 +501,16 @@
                     </article>
 
                     <article class="project-card" data-slug="microwave-system">
-                        <div class="project-cover">
-                            <img src="images/projects/microwave-system.webp" alt="" loading="lazy" data-fallback="cover">
-                            <i class="fas fa-fire project-cover-icon" aria-hidden="true"></i>
+                        <div class="project-top">
+                            <span class="project-icon"><i class="fas fa-fire" aria-hidden="true"></i></span>
                         </div>
-                        <div class="project-body">
-                            <p class="project-eyebrow">Embedded · TM4C</p>
-                            <h3 class="project-title">Microwave System</h3>
-                            <p class="project-meta">TM4C microcontroller</p>
-                            <p class="project-summary">Microwave oven functions on a TM4C MCU using GPIO, keypad, LCD, SysTick timer, and interrupts.</p>
-                            <ul class="project-tech"><li>C</li><li>TM4C</li><li>SysTick</li><li>Interrupts</li></ul>
-                            <button class="btn btn-outline btn-sm project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+                        <p class="project-eyebrow">Embedded · TM4C</p>
+                        <h3 class="project-title">Microwave</h3>
+                        <p class="project-subtitle">Microwave System</p>
+                        <p class="project-meta">TM4C microcontroller</p>
+                        <p class="project-summary">Microwave oven functions on a TM4C MCU using GPIO, keypad, LCD, SysTick timer, and interrupts.</p>
+                        <ul class="chips project-tech"><li>C</li><li>TM4C</li><li>SysTick</li><li>Interrupts</li></ul>
+                        <button class="btn btn-primary btn-block project-open" type="button">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         <template class="project-more">
                             <p>An embedded system that implements microwave oven functions.</p>
                             <ul>
@@ -589,196 +520,367 @@
                     </article>
                 </div>
 
-                <div class="carousel-controls">
-                    <button class="carousel-btn" type="button" data-prev aria-label="Previous project"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
-                    <div class="carousel-dots" data-dots></div>
-                    <span class="carousel-count" data-count aria-live="polite"></span>
-                    <button class="carousel-btn" type="button" data-next aria-label="Next project"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                <div class="coverflow-controls">
+                    <button class="pill-btn" type="button" data-prev aria-label="Previous project"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                    <div class="coverflow-dots" data-dots></div>
+                    <button class="pill-btn" type="button" data-next aria-label="Next project"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                 </div>
+                <p class="coverflow-count" data-count aria-live="polite"></p>
             </div>
         </div>
     </section>
 
     <!-- Skills -->
-    <section class="section skills" id="skills" data-nav="skills">
+    <section class="section skills" id="skills">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;skills /&gt;</p>
-                <h2 class="section-title">Engineering skills &amp; <span class="hl">technical tools</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">A practical toolbox across testing, embedded software, programming, and leading people. Click a group to fold or unfold it.</p>
+            <header class="section-head">
+                <p class="eyebrow">Skills</p>
+                <h2 class="section-title">Engineering skills &amp; <span class="accent">technical tools</span>.</h2>
+                <p class="section-lead">A practical toolbox across testing, embedded software, programming, and leading people.</p>
             </header>
-            <div class="window skills-editor scroll-reveal">
-                <div class="window-bar">
-                    <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                    <span class="window-title">skills.config.js</span>
-                    <span class="window-meta">6 groups</span>
+            <div class="skills-grid">
+                <details class="skill-card" open>
+                    <summary>
+                        <span class="skill-cat">Quality</span>
+                        <span class="skill-title"><i class="fas fa-vial" aria-hidden="true"></i>Testing &amp; QA</span>
+                        <span class="skill-count">9</span>
+                        <i class="fas fa-chevron-down skill-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="chips">
+                        <li class="chip-core">Test Design &amp; Execution</li>
+                        <li class="chip-core">System, Functional &amp; Regression</li>
+                        <li class="chip-core">Scenario-Based Test Design</li>
+                        <li class="chip-core">Simulation-Based Validation</li>
+                        <li class="chip-core">AI-Assisted Testing</li>
+                        <li class="chip-core">Test Automation (Python)</li>
+                        <li>Requirements Analysis</li>
+                        <li>Defect Triage</li>
+                        <li>ISTQB Methodologies</li>
+                    </ul>
+                </details>
+
+                <details class="skill-card" open>
+                    <summary>
+                        <span class="skill-cat">Code</span>
+                        <span class="skill-title"><i class="fas fa-code" aria-hidden="true"></i>Programming</span>
+                        <span class="skill-count">6</span>
+                        <i class="fas fa-chevron-down skill-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="chips">
+                        <li class="chip-core">C</li>
+                        <li class="chip-core">C for Embedded</li>
+                        <li class="chip-core">C++ (11/14/17)</li>
+                        <li class="chip-core">Python</li>
+                        <li>Java</li>
+                        <li>HTML / CSS / JavaScript</li>
+                    </ul>
+                </details>
+
+                <details class="skill-card" open>
+                    <summary>
+                        <span class="skill-cat">Automotive</span>
+                        <span class="skill-title"><i class="fas fa-microchip" aria-hidden="true"></i>Embedded &amp; AUTOSAR</span>
+                        <span class="skill-count">4</span>
+                        <i class="fas fa-chevron-down skill-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="chips">
+                        <li class="chip-core">RTOS / AUTOSAR OS</li>
+                        <li class="chip-core">AUTOSAR Architecture</li>
+                        <li class="chip-core">ARM / Microcontrollers</li>
+                        <li>SystemVerilog / RTL</li>
+                    </ul>
+                </details>
+
+                <details class="skill-card">
+                    <summary>
+                        <span class="skill-cat">People</span>
+                        <span class="skill-title"><i class="fas fa-people-group" aria-hidden="true"></i>Leadership</span>
+                        <span class="skill-count">5</span>
+                        <i class="fas fa-chevron-down skill-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="chips">
+                        <li class="chip-core">Test Planning &amp; Management</li>
+                        <li class="chip-core">Tester Coaching &amp; Evaluation</li>
+                        <li class="chip-core">Backlog Management</li>
+                        <li>Cross-Functional Collaboration</li>
+                        <li>Technical Documentation</li>
+                    </ul>
+                </details>
+
+                <details class="skill-card">
+                    <summary>
+                        <span class="skill-cat">Workflow</span>
+                        <span class="skill-title"><i class="fas fa-wrench" aria-hidden="true"></i>Tools &amp; Methods</span>
+                        <span class="skill-count">6</span>
+                        <i class="fas fa-chevron-down skill-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="chips">
+                        <li class="chip-core">Git &amp; GitHub</li>
+                        <li class="chip-core">Jira</li>
+                        <li>TestLink</li>
+                        <li>Command-Line Tools</li>
+                        <li>Data Structures</li>
+                        <li>Problem Solving</li>
+                    </ul>
+                </details>
+
+                <details class="skill-card">
+                    <summary>
+                        <span class="skill-cat">Communication</span>
+                        <span class="skill-title"><i class="fas fa-language" aria-hidden="true"></i>Languages</span>
+                        <span class="skill-count">2</span>
+                        <i class="fas fa-chevron-down skill-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="lang-list">
+                        <li><span>Arabic</span><span class="lang-bar" style="--level: 100%" aria-hidden="true"></span><span class="lang-level">Native</span></li>
+                        <li><span>English</span><span class="lang-bar" style="--level: 85%" aria-hidden="true"></span><span class="lang-level">Professional</span></li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Professional experience</p>
+                <h2 class="section-title">Testing the cars <span class="accent">that drive themselves</span>.</h2>
+                <p class="section-lead">Simulation testing, team coordination, and release support for autonomous-driving features — plus the client and research work around it.</p>
+            </header>
+
+            <div class="xp" data-tabs>
+                <div class="xp-tabs" role="tablist" aria-label="Experience" aria-orientation="vertical">
+                    <button class="xp-tab" type="button" role="tab" id="xp-tab-1" aria-controls="xp-panel-1" aria-selected="true">
+                        <span class="xp-num">01</span>
+                        <span class="xp-tab-text"><strong>METI · General Motors</strong><small>Simulation Test Engineer</small></span>
+                        <span class="xp-tab-date">2024 — Now</span>
+                    </button>
+                    <button class="xp-tab" type="button" role="tab" id="xp-tab-2" aria-controls="xp-panel-2" aria-selected="false">
+                        <span class="xp-num">02</span>
+                        <span class="xp-tab-text"><strong>Freelance</strong><small>Web developer</small></span>
+                        <span class="xp-tab-date">Client work</span>
+                    </button>
+                    <button class="xp-tab" type="button" role="tab" id="xp-tab-3" aria-controls="xp-panel-3" aria-selected="false">
+                        <span class="xp-num">03</span>
+                        <span class="xp-tab-text"><strong>Siemens EDA × ASU</strong><small>Sponsored graduation research</small></span>
+                        <span class="xp-tab-date">2024</span>
+                    </button>
                 </div>
-                <div class="editor-body">
-                    <div class="code-line"><span class="kw">export default</span> <span class="punc">{</span></div>
 
-                    <details class="skill-group" open>
-                        <summary>
-                            <span class="skill-key"><i class="fas fa-vial" aria-hidden="true"></i>testing</span>
-                            <span class="skill-count">// 9 items</span>
-                            <i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i>
-                        </summary>
-                        <ul class="skill-chips">
-                            <li class="skill-chip core">Test Design &amp; Execution</li>
-                            <li class="skill-chip core">System, Functional &amp; Regression</li>
-                            <li class="skill-chip core">Scenario-Based Test Design</li>
-                            <li class="skill-chip core">Simulation-Based Validation</li>
-                            <li class="skill-chip core">AI-Assisted Testing</li>
-                            <li class="skill-chip core">Test Automation (Python)</li>
-                            <li class="skill-chip">Requirements Analysis</li>
-                            <li class="skill-chip">Defect Triage</li>
-                            <li class="skill-chip">ISTQB Methodologies</li>
+                <div class="xp-panels">
+                    <article class="xp-panel" role="tabpanel" id="xp-panel-1" aria-labelledby="xp-tab-1" tabindex="0">
+                        <p class="eyebrow eyebrow-sm">Current role · Autonomous vehicles</p>
+                        <div class="xp-head">
+                            <span class="org-logo org-logo-lg"><img src="images/png-transparent-gm-logo-thumbnail.png" alt="General Motors logo" width="360" height="240" loading="lazy"></span>
+                            <div>
+                                <h3 class="xp-company">Micro Engineering Tech Inc.</h3>
+                                <p class="xp-role">Simulation Test Engineer – Autonomous Vehicles</p>
+                            </div>
+                        </div>
+                        <ul class="xp-pills">
+                            <li><i class="far fa-calendar" aria-hidden="true"></i>Oct 2024 — Present</li>
+                            <li><i class="fas fa-globe" aria-hidden="true"></i>Remote</li>
+                            <li><i class="fas fa-car-side" aria-hidden="true"></i>Client: General Motors (GM)</li>
                         </ul>
-                    </details>
+                        <p class="xp-desc">Simulation testing, team coordination, and release support for autonomous-driving features on a General Motors program.</p>
+                        <div class="xp-boxes">
+                            <div class="xp-box">
+                                <h4>Key responsibilities</h4>
+                                <ul class="xp-list">
+                                    <li><span class="xp-tag">Lead</span>Serve as the testing point of contact (POC), coordinating priorities, tracking progress, and overseeing day-to-day test delivery across a high-volume backlog and a group of testers.</li>
+                                    <li><span class="xp-tag">Coach</span>Evaluate tester performance and provide hands-on coaching, knowledge sharing, and technical troubleshooting support to strengthen testing skills, resolve blockers, and improve execution quality.</li>
+                                    <li><span class="xp-tag">AI</span>Apply AI tools to enhance testing workflows, combining AI-assisted methods with simulation-testing expertise to support efficient, high-quality test delivery.</li>
+                                    <li><span class="xp-tag">Design</span>Design and execute system, functional, and regression tests for autonomous-driving features, translating requirements and real-world use cases into structured test plans and clear acceptance criteria.</li>
+                                    <li><span class="xp-tag">Simulate</span>Develop reproducible simulation scenarios using real-world driving data, operational design domain (ODD) definitions, and coverage matrices; automate scenario generation using internal Python-based frameworks and command-line tools.</li>
+                                    <li><span class="xp-tag">Execute</span>Execute and monitor test suites across multiple environments, coordinate defect triage and issue tracking with cross-functional stakeholders, and communicate test results to support release-readiness decisions.</li>
+                                    <li><span class="xp-tag">Delivered</span>500+ scenario-driven test cases and maintenance fixes, supporting autonomous-driving feature validation, regression prevention, and reliable release cycles.</li>
+                                </ul>
+                            </div>
+                            <div class="xp-box">
+                                <h4>Context &amp; skills</h4>
+                                <div class="xp-stats">
+                                    <div><strong>500+</strong><span>test cases &amp; fixes</span></div>
+                                    <div><strong>POC</strong><span>for a group of testers</span></div>
+                                    <div><strong>AI</strong><span>assisted workflows</span></div>
+                                </div>
+                                <ul class="chips">
+                                    <li>AI-Assisted Testing</li>
+                                    <li>Simulation-Based Validation</li>
+                                    <li>Test Planning &amp; Management</li>
+                                    <li>Tester Coaching &amp; Evaluation</li>
+                                    <li>Python Scripting</li>
+                                    <li>Test Automation</li>
+                                    <li>Scenario-Based Test Design</li>
+                                    <li>System, Functional &amp; Regression Testing</li>
+                                    <li>Requirements Analysis</li>
+                                    <li>Defect Triage</li>
+                                    <li>Backlog Management</li>
+                                    <li>Jira</li>
+                                    <li>Technical Documentation</li>
+                                    <li>Cross-Functional Collaboration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="skill-group" open>
-                        <summary>
-                            <span class="skill-key"><i class="fas fa-code" aria-hidden="true"></i>programming</span>
-                            <span class="skill-count">// 6 items</span>
-                            <i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i>
-                        </summary>
-                        <ul class="skill-chips">
-                            <li class="skill-chip core">C</li>
-                            <li class="skill-chip core">C for Embedded</li>
-                            <li class="skill-chip core">C++ (11/14/17)</li>
-                            <li class="skill-chip core">Python</li>
-                            <li class="skill-chip">Java</li>
-                            <li class="skill-chip">HTML / CSS / JavaScript</li>
+                    <article class="xp-panel" role="tabpanel" id="xp-panel-2" aria-labelledby="xp-tab-2" tabindex="0" hidden>
+                        <p class="eyebrow eyebrow-sm">Freelance · Client web work</p>
+                        <div class="xp-head">
+                            <span class="org-logo org-logo-lg org-logo-icon"><i class="fas fa-microphone-lines" aria-hidden="true"></i></span>
+                            <div>
+                                <h3 class="xp-company">Freelance Web Developer</h3>
+                                <p class="xp-role">Portfolio websites for voice-over artists</p>
+                            </div>
+                        </div>
+                        <ul class="xp-pills">
+                            <li><i class="fas fa-briefcase" aria-hidden="true"></i>Freelance</li>
+                            <li><i class="fas fa-globe" aria-hidden="true"></i>Remote</li>
+                            <li><i class="fas fa-language" aria-hidden="true"></i>Bilingual EN / AR</li>
                         </ul>
-                    </details>
+                        <p class="xp-desc">Designed and developed portfolio websites for professional voice-over artists, built to turn visitors into clients.</p>
+                        <div class="xp-boxes">
+                            <div class="xp-box">
+                                <h4>Key responsibilities</h4>
+                                <ul class="xp-list">
+                                    <li>Bilingual English/Arabic layouts.</li>
+                                    <li>Demo players so clients can hear voice samples instantly.</li>
+                                    <li>Services, testimonials, and quote-request flows.</li>
+                                    <li>Responsive design for phones, tablets, and desktops.</li>
+                                </ul>
+                            </div>
+                            <div class="xp-box">
+                                <h4>Context &amp; skills</h4>
+                                <ul class="chips">
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                    <li>Responsive Design</li>
+                                    <li>UI/UX</li>
+                                </ul>
+                                <div class="xp-links">
+                                    <a class="btn btn-primary btn-sm" href="https://salmahassanvoice.com/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Salma Hassan</a>
+                                    <a class="btn btn-dark btn-sm" href="https://nohayounis.github.io/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Noha Younis</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="skill-group">
-                        <summary>
-                            <span class="skill-key"><i class="fas fa-microchip" aria-hidden="true"></i>embedded</span>
-                            <span class="skill-count">// 4 items</span>
-                            <i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i>
-                        </summary>
-                        <ul class="skill-chips">
-                            <li class="skill-chip core">RTOS / AUTOSAR OS</li>
-                            <li class="skill-chip core">AUTOSAR Architecture</li>
-                            <li class="skill-chip core">ARM / Microcontrollers</li>
-                            <li class="skill-chip">SystemVerilog / RTL</li>
+                    <article class="xp-panel" role="tabpanel" id="xp-panel-3" aria-labelledby="xp-tab-3" tabindex="0" hidden>
+                        <p class="eyebrow eyebrow-sm">Sponsored research · Graduation project</p>
+                        <div class="xp-head">
+                            <span class="org-logo org-logo-lg org-logo-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                            <div>
+                                <h3 class="xp-company">Siemens EDA × Ain Shams University</h3>
+                                <p class="xp-role">Fault-Tolerant AUTOSAR OS for Multicore Platforms</p>
+                            </div>
+                        </div>
+                        <ul class="xp-pills">
+                            <li><i class="far fa-calendar" aria-hidden="true"></i>2024</li>
+                            <li><i class="fas fa-location-dot" aria-hidden="true"></i>Cairo, Egypt</li>
+                            <li><i class="fas fa-award" aria-hidden="true"></i>Grade A · IEEE published</li>
                         </ul>
-                    </details>
-
-                    <details class="skill-group">
-                        <summary>
-                            <span class="skill-key"><i class="fas fa-people-group" aria-hidden="true"></i>leadership</span>
-                            <span class="skill-count">// 5 items</span>
-                            <i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i>
-                        </summary>
-                        <ul class="skill-chips">
-                            <li class="skill-chip core">Test Planning &amp; Management</li>
-                            <li class="skill-chip core">Tester Coaching &amp; Evaluation</li>
-                            <li class="skill-chip core">Backlog Management</li>
-                            <li class="skill-chip">Cross-Functional Collaboration</li>
-                            <li class="skill-chip">Technical Documentation</li>
-                        </ul>
-                    </details>
-
-                    <details class="skill-group">
-                        <summary>
-                            <span class="skill-key"><i class="fas fa-wrench" aria-hidden="true"></i>tools</span>
-                            <span class="skill-count">// 6 items</span>
-                            <i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i>
-                        </summary>
-                        <ul class="skill-chips">
-                            <li class="skill-chip core">Git &amp; GitHub</li>
-                            <li class="skill-chip core">Jira</li>
-                            <li class="skill-chip">TestLink</li>
-                            <li class="skill-chip">Command-Line Tools</li>
-                            <li class="skill-chip">Data Structures</li>
-                            <li class="skill-chip">Problem Solving</li>
-                        </ul>
-                    </details>
-
-                    <details class="skill-group">
-                        <summary>
-                            <span class="skill-key"><i class="fas fa-language" aria-hidden="true"></i>languages</span>
-                            <span class="skill-count">// 2 items</span>
-                            <i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i>
-                        </summary>
-                        <ul class="lang-list">
-                            <li><span>Arabic</span><span class="lang-level">Native</span></li>
-                            <li><span>English</span><span class="lang-level">Professional</span></li>
-                        </ul>
-                    </details>
-
-                    <div class="code-line"><span class="punc">};</span></div>
+                        <p class="xp-desc">A real-time multicore operating system for automotive software, designed to stay reliable under faults while sharing resources safely between cores — published as MCS-FT at IEEE NILES 2024.</p>
+                        <div class="xp-boxes">
+                            <div class="xp-box">
+                                <h4>Key responsibilities</h4>
+                                <ul class="xp-list">
+                                    <li>Configured and implemented task management, event handling, counters, alarms (STM), OS applications, and DMA.</li>
+                                    <li>Built a Python tool with Jinja2 templates that generates configurations, linker scripts, and memory-map files from ARXML.</li>
+                                    <li>Developed and tested on the Infineon TriCore TC387 with the HighTec toolchain.</li>
+                                    <li>Verified behavior with Unity-C assertions, with test management in TestLink and Jira.</li>
+                                </ul>
+                            </div>
+                            <div class="xp-box">
+                                <h4>Context &amp; skills</h4>
+                                <ul class="chips">
+                                    <li>TriCore TC387</li>
+                                    <li>AUTOSAR OS</li>
+                                    <li>C</li>
+                                    <li>Python</li>
+                                    <li>Jinja2</li>
+                                    <li>Unity-C</li>
+                                    <li>HighTec</li>
+                                    <li>TestLink</li>
+                                    <li>Jira</li>
+                                </ul>
+                                <div class="xp-links">
+                                    <a class="btn btn-primary btn-sm" href="https://doi.org/10.1109/NILES63360.2024.10753237" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i> Read the paper</a>
+                                    <button class="btn btn-dark btn-sm" type="button" data-open-project="autosar-os">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Education -->
-    <section class="section education band" id="education" data-nav="education">
+    <section class="section education" id="education">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;education /&gt;</p>
-                <h2 class="section-title">Academic path in <span class="hl">engineering</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">A computer and systems engineering degree, backed by industry programs in embedded and automotive software.</p>
+            <header class="section-head">
+                <p class="eyebrow">Education</p>
+                <h2 class="section-title">Academic path in <span class="accent">engineering</span>.</h2>
+                <p class="section-lead">A computer and systems engineering degree, backed by industry programs in embedded and automotive software.</p>
             </header>
-            <div class="edu-timeline">
-                <article class="edu-item scroll-reveal">
-                    <button class="edu-head toggle-trigger" type="button" aria-expanded="true">
-                        <span class="edu-years">2019 — 2024</span>
+            <div class="edu-list">
+                <article class="edu-row">
+                    <button class="edu-head toggle-trigger" type="button" aria-expanded="true" aria-controls="edu-panel-1">
+                        <span class="year-pill">2019 — 2024</span>
                         <span class="edu-main">
-                            <strong>Ain Shams University</strong>
-                            <small>B.Sc. Computer &amp; Systems Engineering · Cairo, Egypt</small>
+                            <strong>B.Sc. Computer &amp; Systems Engineering</strong>
+                            <small>Ain Shams University · Faculty of Engineering · Cairo, Egypt</small>
                         </span>
-                        <span class="edu-status">Completed</span>
-                        <i class="fas fa-plus edu-plus" aria-hidden="true"></i>
+                        <span class="status-pill">Completed</span>
+                        <span class="plus-btn" aria-hidden="true"></span>
                     </button>
-                    <div class="toggle-panel open">
+                    <div class="toggle-panel" id="edu-panel-1">
                         <div class="edu-body">
                             <p>Faculty of Engineering, Computer and Systems Engineering. Cumulative GPA: 3.0.</p>
                             <div class="edu-feature">
                                 <span class="edu-feature-tag">Graduation project · Grade A</span>
                                 <h4>Robust Fault-Tolerant AUTOSAR OS for Multicore Platforms</h4>
                                 <p>Sponsored by Siemens EDA. Task management, events, counters, alarms, OS applications and DMA on the Infineon TriCore TC387 — published at IEEE NILES 2024.</p>
-                                <button class="btn btn-outline btn-sm" type="button" data-open-project="autosar-os">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                                <button class="btn btn-dark btn-sm" type="button" data-open-project="autosar-os">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             </div>
-                            <a class="edu-link" href="https://eng.asu.edu.eg/" target="_blank" rel="noopener">Faculty website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a class="link-pill" href="https://eng.asu.edu.eg/" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </article>
 
-                <article class="edu-item scroll-reveal">
-                    <button class="edu-head toggle-trigger" type="button" aria-expanded="false">
-                        <span class="edu-years">2023</span>
+                <article class="edu-row">
+                    <button class="edu-head toggle-trigger" type="button" aria-expanded="false" aria-controls="edu-panel-2">
+                        <span class="year-pill">2023</span>
                         <span class="edu-main">
                             <strong>Siemens Summer Academy</strong>
                             <small>Developing Embedded Software with Adaptive AUTOSAR Guide · Jul — Oct 2023</small>
                         </span>
-                        <span class="edu-status">Industry program</span>
-                        <i class="fas fa-plus edu-plus" aria-hidden="true"></i>
+                        <span class="status-pill">Industry program</span>
+                        <span class="plus-btn" aria-hidden="true"></span>
                     </button>
-                    <div class="toggle-panel">
+                    <div class="toggle-panel" id="edu-panel-2">
                         <div class="edu-body">
                             <p>MCU fundamentals, debugging tools, an introduction to Adaptive AUTOSAR, safety, security, DevOps, RTOS fundamentals, and AUTOSAR OS and layers.</p>
-                            <ul class="tag-list"><li>Adaptive AUTOSAR</li><li>RTOS</li><li>Safety &amp; Security</li><li>DevOps</li><li>Debugging</li></ul>
+                            <ul class="chips"><li>Adaptive AUTOSAR</li><li>RTOS</li><li>Safety &amp; Security</li><li>DevOps</li><li>Debugging</li></ul>
                         </div>
                     </div>
                 </article>
 
-                <article class="edu-item scroll-reveal">
-                    <button class="edu-head toggle-trigger" type="button" aria-expanded="false">
-                        <span class="edu-years">2022</span>
+                <article class="edu-row">
+                    <button class="edu-head toggle-trigger" type="button" aria-expanded="false" aria-controls="edu-panel-3">
+                        <span class="year-pill">2022</span>
                         <span class="edu-main">
                             <strong>Full Embedded Systems Diploma</strong>
-                            <small>Jul — Oct 2022</small>
+                            <small>Embedded C &amp; microcontrollers · Jul — Oct 2022</small>
                         </span>
-                        <span class="edu-status">Diploma</span>
-                        <i class="fas fa-plus edu-plus" aria-hidden="true"></i>
+                        <span class="status-pill">Diploma</span>
+                        <span class="plus-btn" aria-hidden="true"></span>
                     </button>
-                    <div class="toggle-panel">
+                    <div class="toggle-panel" id="edu-panel-3">
                         <div class="edu-body">
                             <p>Hands-on embedded C and microcontroller programming — the foundation for my driver projects on ATmega and TM4C.</p>
-                            <ul class="tag-list"><li>Embedded C</li><li>Microcontrollers</li><li>Drivers</li></ul>
+                            <ul class="chips"><li>Embedded C</li><li>Microcontrollers</li><li>Drivers</li></ul>
                         </div>
                     </div>
                 </article>
@@ -787,65 +889,61 @@
     </section>
 
     <!-- Certifications -->
-    <section class="section certifications" id="certifications" data-nav="education">
+    <section class="section certifications" id="certifications">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;credentials /&gt;</p>
-                <h2 class="section-title">Learning beyond <span class="hl">the degree</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">Certifications, a published paper, and the courses that keep my skills current.</p>
+            <header class="section-head">
+                <p class="eyebrow">Certifications</p>
+                <h2 class="section-title">Learning beyond <span class="accent">the degree</span>.</h2>
+                <p class="section-lead">Certifications, a published paper, and the courses that keep my skills current.</p>
             </header>
-            <div class="cred-grid">
-                <details class="cred-group scroll-reveal" open>
-                    <summary><i class="fas fa-certificate cred-icon" aria-hidden="true"></i><span>Certifications</span><span class="cred-count">1</span><i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i></summary>
-                    <ul class="cred-list">
-                        <li class="cred-item">
-                            <div>
-                                <h3>ISTQB Certified Tester — Foundation Level</h3>
-                                <p>International Software Testing Qualifications Board · May 2025</p>
-                            </div>
-                            <button class="btn btn-outline btn-sm" type="button" data-cert="images/certificates/istqb.webp" data-cert-title="ISTQB Certified Tester — Foundation Level" data-asset="images/certificates/istqb.webp">View certificate</button>
+            <div class="cert-masonry">
+                <section class="cert-group" aria-labelledby="cert-g1">
+                    <header class="cert-group-head"><span class="cert-num">01</span><h3 id="cert-g1">Certification</h3><span class="cert-count">1</span></header>
+                    <ul class="cert-items">
+                        <li class="cert-item">
+                            <h4>ISTQB Certified Tester — Foundation Level</h4>
+                            <p>International Software Testing Qualifications Board · May 2025</p>
+                            <ul class="badges"><li>CTFL</li><li>Software testing</li></ul>
+                            <button class="text-link" type="button" data-cert="images/certificates/istqb.webp" data-cert-title="ISTQB Certified Tester — Foundation Level" data-asset="images/certificates/istqb.webp">View certificate <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         </li>
                     </ul>
-                </details>
+                </section>
 
-                <details class="cred-group scroll-reveal" open>
-                    <summary><i class="fas fa-file-lines cred-icon" aria-hidden="true"></i><span>Publication</span><span class="cred-count">1</span><i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i></summary>
-                    <ul class="cred-list">
-                        <li class="cred-item">
-                            <div>
-                                <h3>MCS-FT: A Fault-Tolerant AUTOSAR OS for Multicore Platforms</h3>
-                                <p>2024 6th Novel Intelligent and Leading Emerging Sciences Conference (NILES) · IEEE · pp. 215–218</p>
-                            </div>
-                            <div class="cred-actions">
-                                <a class="btn btn-primary btn-sm" href="https://doi.org/10.1109/NILES63360.2024.10753237" target="_blank" rel="noopener">Read paper</a>
-                                <button class="btn btn-outline btn-sm" type="button" data-cert="images/certificates/ieee-niles.webp" data-cert-title="IEEE NILES 2024 — Presentation certificate" data-asset="images/certificates/ieee-niles.webp">Certificate</button>
+                <section class="cert-group" aria-labelledby="cert-g2">
+                    <header class="cert-group-head"><span class="cert-num">02</span><h3 id="cert-g2">Publication</h3><span class="cert-count">1</span></header>
+                    <ul class="cert-items">
+                        <li class="cert-item">
+                            <h4>MCS-FT: A Fault-Tolerant AUTOSAR OS for Multicore Platforms</h4>
+                            <p>2024 6th Novel Intelligent and Leading Emerging Sciences Conference (NILES) · pp. 215–218</p>
+                            <ul class="badges"><li>IEEE</li><li>NILES 2024</li></ul>
+                            <div class="cert-actions">
+                                <a class="text-link" href="https://doi.org/10.1109/NILES63360.2024.10753237" target="_blank" rel="noopener">Read paper <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                <button class="text-link" type="button" data-cert="images/certificates/ieee-niles.webp" data-cert-title="IEEE NILES 2024 — Presentation certificate" data-asset="images/certificates/ieee-niles.webp">Certificate <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             </div>
                         </li>
                     </ul>
-                </details>
+                </section>
 
-                <details class="cred-group scroll-reveal">
-                    <summary><i class="fas fa-industry cred-icon" aria-hidden="true"></i><span>Program certificates</span><span class="cred-count">2</span><i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i></summary>
-                    <ul class="cred-list">
-                        <li class="cred-item">
-                            <div>
-                                <h3>Siemens Summer Academy</h3>
-                                <p>Developing Embedded Software with Adaptive AUTOSAR Guide · Jul — Oct 2023</p>
-                            </div>
-                            <button class="btn btn-outline btn-sm" type="button" data-cert="images/certificates/siemens-academy.webp" data-cert-title="Siemens Summer Academy — Adaptive AUTOSAR" data-asset="images/certificates/siemens-academy.webp">View certificate</button>
+                <section class="cert-group" aria-labelledby="cert-g3">
+                    <header class="cert-group-head"><span class="cert-num">03</span><h3 id="cert-g3">Program certificates</h3><span class="cert-count">2</span></header>
+                    <ul class="cert-items">
+                        <li class="cert-item">
+                            <h4>Siemens Summer Academy</h4>
+                            <p>Developing Embedded Software with Adaptive AUTOSAR Guide · Jul — Oct 2023</p>
+                            <ul class="badges"><li>Siemens</li><li>Adaptive AUTOSAR</li></ul>
+                            <button class="text-link" type="button" data-cert="images/certificates/siemens-academy.webp" data-cert-title="Siemens Summer Academy — Adaptive AUTOSAR" data-asset="images/certificates/siemens-academy.webp">View certificate <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         </li>
-                        <li class="cred-item">
-                            <div>
-                                <h3>Graduation Project — Grade A</h3>
-                                <p>Fault-Tolerant AUTOSAR OS for Multicore Platforms · Sponsored by Siemens EDA · 2024</p>
-                            </div>
-                            <button class="btn btn-outline btn-sm" type="button" data-cert="images/certificates/graduation-project.webp" data-cert-title="Graduation Project — Siemens EDA sponsored" data-asset="images/certificates/graduation-project.webp">View certificate</button>
+                        <li class="cert-item">
+                            <h4>Graduation Project — Grade A</h4>
+                            <p>Fault-Tolerant AUTOSAR OS for Multicore Platforms · Sponsored by Siemens EDA · 2024</p>
+                            <ul class="badges"><li>Siemens EDA</li><li>Grade A</li></ul>
+                            <button class="text-link" type="button" data-cert="images/certificates/graduation-project.webp" data-cert-title="Graduation Project — Siemens EDA sponsored" data-asset="images/certificates/graduation-project.webp">View certificate <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         </li>
                     </ul>
-                </details>
+                </section>
 
-                <details class="cred-group scroll-reveal">
-                    <summary><i class="fas fa-book-open cred-icon" aria-hidden="true"></i><span>Courses</span><span class="cred-count">5</span><i class="fas fa-chevron-down fold-icon" aria-hidden="true"></i></summary>
+                <section class="cert-group" aria-labelledby="cert-g4">
+                    <header class="cert-group-head"><span class="cert-num">04</span><h3 id="cert-g4">Courses</h3><span class="cert-count">5</span></header>
                     <ul class="course-list">
                         <li><span class="course-year">2025</span>Complete Modern C++ (C++11/14/17)</li>
                         <li><span class="course-year">2025</span>ISTQB Foundation Level V4.0 Complete Training</li>
@@ -853,92 +951,112 @@
                         <li><span class="course-year">2023</span>Introduction to AUTOSAR/OSEK RTOS</li>
                         <li><span class="course-year">2023</span>Automotive &amp; AUTOSAR Device Drivers (ARM)</li>
                     </ul>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Learns -->
-    <section class="section learns band" id="learns" data-nav="education">
-        <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;learning /&gt;</p>
-                <h2 class="section-title">Learning <span class="hl">in public</span><span class="accent-dot">.</span></h2>
-            </header>
-            <div class="window learns-card scroll-reveal">
-                <div class="learns-glow" aria-hidden="true"></div>
-                <div class="window-bar">
-                    <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                    <span class="window-title">maleklearns — open notebook</span>
-                </div>
-                <div class="learns-body">
-                    <div class="learns-content">
-                        <span class="learns-badge"><i class="fas fa-book-open" aria-hidden="true"></i> MalekLearns</span>
-                        <h3 class="learns-heading">Every book I read, distilled for you.</h3>
-                        <p class="learns-text">My open notebook. Every book I read and course I take becomes a clear, practical summary — so you can explore and grow alongside me, without the noise.</p>
-                        <a href="https://malek-abdelrahman-hassan.github.io/MalekLearns/" target="_blank" rel="noopener" class="btn btn-primary">
-                            <span>Explore MalekLearns</span>
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                    <div class="learns-books" aria-hidden="true">
-                        <img src="https://malek-abdelrahman-hassan.github.io/MalekLearns/Covers/The%20Mom%20Test.jpg" alt="" loading="lazy" data-fallback="hide">
-                        <img src="https://malek-abdelrahman-hassan.github.io/MalekLearns/Covers/The%20Lean%20Startup.jpg" alt="" loading="lazy" data-fallback="hide">
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
     </section>
 
     <!-- Leadership -->
-    <section class="section leadership" id="leadership" data-nav="passions">
+    <section class="section leadership" id="leadership">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;leadership /&gt;</p>
-                <h2 class="section-title">Leading people <span class="hl">beyond code</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">Student and community roles that taught me project management, fundraising, public relations, and how to bring people together.</p>
+            <header class="section-head">
+                <p class="eyebrow">Leadership &amp; societies</p>
+                <h2 class="section-title">Leading people <span class="accent">beyond code</span>.</h2>
+                <p class="section-lead">Student and community roles that taught me project management, fundraising, public relations, and how to bring people together. Pick a waypoint and the car drives there.</p>
             </header>
-            <div class="lead-grid">
-                <article class="lead-card scroll-reveal">
-                    <div class="lead-top"><span class="lead-role">Head of Families &amp; Student Activities Committee</span><span class="lead-date">2020 — 2023</span></div>
-                    <h3>Student Union</h3>
-                    <p class="lead-desc">Responsible for 20 student activities on campus.</p>
-                    <ul class="lead-list">
-                        <li>Established <strong>LEADERS LEAGUE</strong>, a competition between all student activities modeled on the YLF competition, to strengthen their project management, PR &amp; fundraising, HR, and media.</li>
-                        <li>Helped solve students' problems in college.</li>
-                    </ul>
-                </article>
-                <article class="lead-card scroll-reveal">
-                    <div class="lead-top"><span class="lead-role">Head of PR Committee</span><span class="lead-date">2020 — 2021</span></div>
-                    <h3>IClub</h3>
-                    <p class="lead-desc">Led a team of 70 members across 10 student clubs all over Egypt.</p>
-                    <ul class="lead-list">
-                        <li>Managed trainings to improve members' communication and outreach skills.</li>
-                        <li>Executed collaborative projects with IClub and took part in events.</li>
-                    </ul>
-                </article>
-            </div>
-            <button class="toggle-trigger more-toggle" type="button" aria-expanded="false" data-label-closed="Show more roles" data-label-open="Show fewer roles">
-                <span>Show more roles</span>
-                <i class="fas fa-chevron-down toggle-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="toggle-panel">
-                <div class="lead-grid lead-grid-more">
-                    <article class="lead-card">
-                        <div class="lead-top"><span class="lead-role">PM Member</span><span class="lead-date">2022 — 2023</span></div>
-                        <h3>Google Developer Student Clubs</h3>
-                        <ul class="lead-list">
-                            <li>Applied project management strategies aligned with the Coursera Project Management diploma.</li>
-                            <li>Oversaw GDSC courses, ensuring high-quality content delivery.</li>
-                        </ul>
-                    </article>
-                    <article class="lead-card">
-                        <div class="lead-top"><span class="lead-role">Logistics Assistant</span><span class="lead-date">2015 — 2017</span></div>
-                        <h3>Life Makers Foundation</h3>
-                        <ul class="lead-list">
+
+            <div class="route" data-route data-tabs>
+                <div class="route-board">
+                    <div class="route-meta" aria-hidden="true">
+                        <span><i class="fas fa-route"></i> Route · 4 waypoints</span>
+                        <span class="route-meta-live"><span class="pulse-dot"></span>Autopilot on</span>
+                    </div>
+                    <div class="route-map">
+                        <svg class="route-svg" viewBox="0 0 1000 420" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="routeGlow" x1="0" y1="0" x2="1" y2="0">
+                                    <stop class="glow-start" offset="0"/>
+                                    <stop class="glow-end" offset="1"/>
+                                </linearGradient>
+                            </defs>
+                            <path class="road-edge" d="M 40 340 C 170 340 170 150 300 150 S 450 300 560 290 S 700 110 820 110 S 940 200 965 120"/>
+                            <path class="road" d="M 40 340 C 170 340 170 150 300 150 S 450 300 560 290 S 700 110 820 110 S 940 200 965 120"/>
+                            <path class="road-lane" d="M 40 340 C 170 340 170 150 300 150 S 450 300 560 290 S 700 110 820 110 S 940 200 965 120"/>
+                            <path class="road-trail" id="routeTrail" d="M 40 340 C 170 340 170 150 300 150 S 450 300 560 290 S 700 110 820 110 S 940 200 965 120"/>
+                            <g class="route-flag start" transform="translate(40 340)"><circle r="9"/></g>
+                            <g class="route-car" id="routeCar" transform="translate(40 340)">
+                                <g class="route-car-body">
+                                    <circle class="car-sense" r="26"/>
+                                    <rect class="car-shell" x="-17" y="-10" width="34" height="20" rx="6"/>
+                                    <rect class="car-glass" x="3" y="-7" width="8" height="14" rx="2.5"/>
+                                    <circle class="car-lidar" cx="-4" cy="0" r="3.2"/>
+                                </g>
+                            </g>
+                        </svg>
+
+                        <div class="route-stops" role="tablist" aria-label="Leadership roles">
+                            <button class="route-stop" type="button" role="tab" id="lead-tab-1" aria-controls="lead-panel-1" aria-selected="true" data-at="0.08" data-place="above">
+                                <span class="stop-dot">01</span>
+                                <span class="stop-label"><strong>Life Makers</strong><small>2015 — 2017</small></span>
+                            </button>
+                            <button class="route-stop" type="button" role="tab" id="lead-tab-2" aria-controls="lead-panel-2" aria-selected="false" data-at="0.36" data-place="below">
+                                <span class="stop-dot">02</span>
+                                <span class="stop-label"><strong>IClub</strong><small>2020 — 2021</small></span>
+                            </button>
+                            <button class="route-stop" type="button" role="tab" id="lead-tab-3" aria-controls="lead-panel-3" aria-selected="false" data-at="0.6" data-place="above">
+                                <span class="stop-dot">03</span>
+                                <span class="stop-label"><strong>Student Union</strong><small>2020 — 2023</small></span>
+                            </button>
+                            <button class="route-stop" type="button" role="tab" id="lead-tab-4" aria-controls="lead-panel-4" aria-selected="false" data-at="0.86" data-place="below">
+                                <span class="stop-dot">04</span>
+                                <span class="stop-label"><strong>GDSC</strong><small>2022 — 2023</small></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-details">
+                    <article class="route-card" role="tabpanel" id="lead-panel-1" aria-labelledby="lead-tab-1" tabindex="0">
+                        <p class="eyebrow eyebrow-sm">Waypoint 01 · 2015 — 2017</p>
+                        <h3>Logistics Assistant</h3>
+                        <p class="route-org">Life Makers Foundation</p>
+                        <ul class="route-list">
                             <li>Raised funds to establish small projects that help families improve their lives.</li>
                             <li>Joined blood donation campaigns and organized clothes fairs for social services.</li>
                         </ul>
+                        <button class="text-link" type="button" data-route-next>Next waypoint <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </article>
+                    <article class="route-card" role="tabpanel" id="lead-panel-2" aria-labelledby="lead-tab-2" tabindex="0" hidden>
+                        <p class="eyebrow eyebrow-sm">Waypoint 02 · 2020 — 2021</p>
+                        <h3>Head of PR Committee</h3>
+                        <p class="route-org">IClub</p>
+                        <p class="route-desc">Led a team of <strong>70 members</strong> across 10 student clubs all over Egypt.</p>
+                        <ul class="route-list">
+                            <li>Managed trainings to improve members' communication and outreach skills.</li>
+                            <li>Executed collaborative projects with IClub and took part in events.</li>
+                        </ul>
+                        <button class="text-link" type="button" data-route-next>Next waypoint <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </article>
+                    <article class="route-card" role="tabpanel" id="lead-panel-3" aria-labelledby="lead-tab-3" tabindex="0" hidden>
+                        <p class="eyebrow eyebrow-sm">Waypoint 03 · 2020 — 2023</p>
+                        <h3>Head of Families &amp; Student Activities Committee</h3>
+                        <p class="route-org">Student Union</p>
+                        <p class="route-desc">Responsible for <strong>20 student activities</strong> on campus.</p>
+                        <ul class="route-list">
+                            <li>Established <strong>LEADERS LEAGUE</strong>, a competition between all student activities modeled on the YLF competition, to strengthen their project management, PR &amp; fundraising, HR, and media.</li>
+                            <li>Helped solve students' problems in college.</li>
+                        </ul>
+                        <button class="text-link" type="button" data-route-next>Next waypoint <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </article>
+                    <article class="route-card" role="tabpanel" id="lead-panel-4" aria-labelledby="lead-tab-4" tabindex="0" hidden>
+                        <p class="eyebrow eyebrow-sm">Waypoint 04 · 2022 — 2023</p>
+                        <h3>PM Member</h3>
+                        <p class="route-org">Google Developer Student Clubs</p>
+                        <ul class="route-list">
+                            <li>Applied project management strategies aligned with the Coursera Project Management diploma.</li>
+                            <li>Oversaw GDSC courses, ensuring high-quality content delivery.</li>
+                        </ul>
+                        <button class="text-link" type="button" data-route-next>Back to the start <i class="fas fa-rotate-left" aria-hidden="true"></i></button>
                     </article>
                 </div>
             </div>
@@ -946,172 +1064,164 @@
     </section>
 
     <!-- Passions -->
-    <section class="section passions band" id="passions" data-nav="passions">
+    <section class="section passions" id="passions">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;passions /&gt;</p>
-                <h2 class="section-title">Passions beyond <span class="hl">engineering</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">Reading, building, giving back, and training — the habits that keep me curious, disciplined, and learning outside work.</p>
+            <header class="section-head">
+                <p class="eyebrow">Passions</p>
+                <h2 class="section-title">Passions beyond <span class="accent">engineering</span>.</h2>
+                <p class="section-lead">Reading, building, giving back, and training — the habits that keep me curious, disciplined, and learning outside work.</p>
             </header>
-            <div class="passions-grid">
-                <article class="passion-card passion-reading scroll-reveal">
-                    <div class="passion-cover">
-                        <img src="images/passions/reading.webp" alt="" loading="lazy" data-fallback="cover">
-                        <i class="fas fa-book-open passion-cover-icon" aria-hidden="true"></i>
+
+            <div class="passions-layout">
+                <div class="photo-dump" data-photo-dump hidden>
+                    <div class="photo-dump-head">
+                        <span class="photo-dump-title">Photo dump</span>
+                        <button class="pill-btn pill-btn-sm" type="button" data-dump-toggle aria-pressed="false"><i class="fas fa-pause" aria-hidden="true"></i><span>Pause</span></button>
                     </div>
-                    <div class="passion-body">
-                        <p class="passion-tag">// reading</p>
-                        <h3>Every book becomes a summary.</h3>
-                        <p>I read to learn how great products and companies are built — then distill each book on MalekLearns. Latest: <em>The Mom Test</em> and <em>The Lean Startup</em>.</p>
-                        <a class="passion-link" href="https://malek-abdelrahman-hassan.github.io/MalekLearns/" target="_blank" rel="noopener">Read my summaries <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="photo-dump-viewport" tabindex="0" role="region" aria-label="Photo dump. Scroll to browse photos.">
+                        <div class="photo-dump-track">
+                            <figure class="dump-photo"><img src="images/passions/photo-1.webp" alt="Reading and writing book summaries" data-fallback="remove"><figcaption>Reading &amp; summaries</figcaption></figure>
+                            <figure class="dump-photo"><img src="images/passions/photo-2.webp" alt="At a business or startup event" data-fallback="remove"><figcaption>Building &amp; business</figcaption></figure>
+                            <figure class="dump-photo"><img src="images/passions/photo-3.webp" alt="Volunteering with Life Makers" data-fallback="remove"><figcaption>Giving back</figcaption></figure>
+                            <figure class="dump-photo"><img src="images/passions/photo-4.webp" alt="Training at the gym" data-fallback="remove"><figcaption>Training</figcaption></figure>
+                            <figure class="dump-photo"><img src="images/passions/photo-5.webp" alt="Leading a student team" data-fallback="remove"><figcaption>Leading teams</figcaption></figure>
+                            <figure class="dump-photo"><img src="images/passions/photo-6.webp" alt="Graduation day at Ain Shams University" data-fallback="remove"><figcaption>Graduation day</figcaption></figure>
+                        </div>
                     </div>
-                </article>
-                <article class="passion-card passion-business scroll-reveal">
-                    <div class="passion-cover">
-                        <img src="images/passions/business.webp" alt="" loading="lazy" data-fallback="cover">
-                        <i class="fas fa-lightbulb passion-cover-icon" aria-hidden="true"></i>
-                    </div>
-                    <div class="passion-body">
-                        <p class="passion-tag">// business</p>
+                </div>
+
+                <div class="board">
+                    <article class="note note-ticket">
+                        <div class="ticket-main">
+                            <p class="note-kicker">Reading · Admit one</p>
+                            <h3>Every book I read, distilled for you.</h3>
+                            <p>My open notebook. Every book I read and course I take becomes a clear, practical summary — so you can explore and grow alongside me. Latest: <em>The Mom Test</em> and <em>The Lean Startup</em>.</p>
+                            <a class="btn btn-primary btn-sm" href="https://malek-abdelrahman-hassan.github.io/MalekLearns/" target="_blank" rel="noopener">Explore MalekLearns <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="ticket-stub">
+                            <div class="ticket-books" aria-hidden="true">
+                                <img src="https://malek-abdelrahman-hassan.github.io/MalekLearns/Covers/The%20Mom%20Test.jpg" alt="" loading="lazy" data-fallback="hide">
+                                <img src="https://malek-abdelrahman-hassan.github.io/MalekLearns/Covers/The%20Lean%20Startup.jpg" alt="" loading="lazy" data-fallback="hide">
+                            </div>
+                            <span class="ticket-code">ML · 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="note note-code">
+                        <p class="note-kicker">Business</p>
                         <h3>Just an idea… for now.</h3>
-                        <pre class="passion-code"><span class="kw">while</span> (curious) {
+<pre><code><span class="kw">while</span> (curious) {
   <span class="fn">build</span>();
   <span class="fn">measure</span>();
   <span class="fn">learn</span>();
-}</pre>
+}</code></pre>
                         <p>Entrepreneurship pulls me as much as engineering: products, customers, and value.</p>
-                    </div>
-                </article>
-                <article class="passion-card passion-volunteer scroll-reveal">
-                    <div class="passion-cover">
-                        <img src="images/passions/volunteering.webp" alt="" loading="lazy" data-fallback="cover">
-                        <i class="fas fa-hand-holding-heart passion-cover-icon" aria-hidden="true"></i>
-                    </div>
-                    <div class="passion-body">
-                        <p class="passion-tag">// volunteering</p>
+                    </article>
+
+                    <article class="note note-paper note-checklist">
+                        <p class="note-kicker">Volunteering</p>
                         <h3>Making time to help.</h3>
                         <ul class="check-list">
                             <li>Fundraising for family micro-projects</li>
                             <li>Blood donation campaigns</li>
                             <li>Clothes fairs for social services</li>
                         </ul>
-                    </div>
-                </article>
-                <article class="passion-card passion-fitness scroll-reveal">
-                    <div class="passion-cover">
-                        <img src="images/passions/fitness.webp" alt="" loading="lazy" data-fallback="cover">
-                        <i class="fas fa-dumbbell passion-cover-icon" aria-hidden="true"></i>
-                    </div>
-                    <div class="passion-body">
-                        <p class="passion-tag">// fitness</p>
+                    </article>
+
+                    <article class="note note-paper note-lined">
+                        <p class="note-kicker">Fitness</p>
                         <h3>Consistency, rep by rep.</h3>
                         <p>Training keeps me disciplined and energized — the same consistency I bring to long test campaigns.</p>
-                    </div>
-                </article>
-            </div>
+                        <span class="note-icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></span>
+                    </article>
 
-            <div class="photo-strip" data-photo-strip hidden>
-                <div class="photo-strip-head">
-                    <p class="passion-tag">// photo dump</p>
-                    <button class="btn btn-outline btn-sm strip-toggle" type="button" data-strip-toggle aria-pressed="false">
-                        <i class="fas fa-pause" aria-hidden="true"></i><span>Pause</span>
-                    </button>
-                </div>
-                <div class="strip-viewport" tabindex="0" role="region" aria-label="Photo dump. Swipe or scroll to browse photos.">
-                    <div class="strip-track">
-                        <figure class="strip-photo"><img src="images/passions/photo-1.webp" alt="Reading and writing book summaries" data-fallback="remove"><figcaption>Reading &amp; summaries</figcaption></figure>
-                        <figure class="strip-photo"><img src="images/passions/photo-2.webp" alt="At a business or startup event" data-fallback="remove"><figcaption>Building &amp; business</figcaption></figure>
-                        <figure class="strip-photo"><img src="images/passions/photo-3.webp" alt="Volunteering with Life Makers" data-fallback="remove"><figcaption>Giving back</figcaption></figure>
-                        <figure class="strip-photo"><img src="images/passions/photo-4.webp" alt="Training at the gym" data-fallback="remove"><figcaption>Training</figcaption></figure>
-                        <figure class="strip-photo"><img src="images/passions/photo-5.webp" alt="Leading a student team" data-fallback="remove"><figcaption>Leading teams</figcaption></figure>
-                        <figure class="strip-photo"><img src="images/passions/photo-6.webp" alt="Graduation day at Ain Shams University" data-fallback="remove"><figcaption>Graduation day</figcaption></figure>
-                    </div>
+                    <article class="note note-stamp">
+                        <p class="note-kicker">Vision</p>
+                        <h3>Engineering <span class="accent">×</span> Business.</h3>
+                        <p>I'm building a future at the intersection of deep engineering and entrepreneurship: systems that work flawlessly, and businesses that turn that engineering into real impact. Keep learning, keep applying, keep building.</p>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact -->
-    <section class="section contact" id="contact" data-nav="contact">
+    <section class="section contact" id="contact">
         <div class="container">
-            <header class="section-head scroll-reveal">
-                <p class="eyebrow">&lt;contact /&gt;</p>
-                <h2 class="section-title">Let's build <span class="hl">what's next</span><span class="accent-dot">.</span></h2>
-                <p class="section-sub">Whether it's automotive software, testing, an opportunity, or simply exchanging ideas — feel free to reach out.</p>
+            <header class="section-head">
+                <p class="eyebrow">Contact</p>
+                <h2 class="section-title">Let's build <span class="accent">what's next</span>.</h2>
+                <p class="section-lead">Whether it's automotive software, testing, an opportunity, or simply exchanging ideas — feel free to reach out.</p>
             </header>
-            <div class="contact-content">
-                <div class="contact-main scroll-reveal">
-                    <div class="avail-card">
-                        <p class="avail-status"><span class="status-dot" aria-hidden="true"></span>status: <span class="j-s">"open to opportunities"</span></p>
+
+            <div class="contact-card">
+                <div class="contact-top">
+                    <div class="contact-avail">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <div><small>Availability</small><strong>Open to opportunities</strong></div>
+                    </div>
+                    <div class="contact-intro">
+                        <p class="eyebrow eyebrow-sm">Ready for the next challenge</p>
                         <h3>Start a conversation.</h3>
                         <p>My goal is to grow as a technical leader in automotive and autonomous systems. If you're looking for technical depth, attention to detail, and real-world reliability — let's talk.</p>
                     </div>
-                    <ul class="contact-list">
-                        <li class="contact-item">
-                            <span class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-                            <span class="contact-info">
-                                <span class="contact-label">Email</span>
-                                <a class="contact-value" href="mailto:malek345abdelrhman@gmail.com">malek345abdelrhman@gmail.com</a>
-                            </span>
-                            <button class="copy-btn" type="button" data-copy="malek345abdelrhman@gmail.com" data-copy-label="Email" aria-label="Copy email address"><i class="far fa-copy" aria-hidden="true"></i></button>
-                        </li>
-                        <li class="contact-item">
-                            <span class="contact-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
-                            <span class="contact-info">
-                                <span class="contact-label">Phone / WhatsApp</span>
-                                <a class="contact-value" href="https://wa.me/201006399425" target="_blank" rel="noopener">(+20) 100 639 9425</a>
-                            </span>
-                            <button class="copy-btn" type="button" data-copy="+201006399425" data-copy-label="Phone number" aria-label="Copy phone number"><i class="far fa-copy" aria-hidden="true"></i></button>
-                        </li>
-                        <li class="contact-item">
-                            <span class="contact-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
-                            <span class="contact-info">
-                                <span class="contact-label">LinkedIn</span>
-                                <a class="contact-value" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener">in/malek-abdelrahman</a>
-                            </span>
-                            <a class="qr-thumb" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" aria-label="Open LinkedIn profile (QR code)">
-                                <img src="images/icons/linkedin-qr.png" alt="QR code for Malek's LinkedIn profile" loading="lazy" data-fallback="hide-parent">
-                            </a>
-                        </li>
-                        <li class="contact-item">
-                            <span class="contact-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
-                            <span class="contact-info">
-                                <span class="contact-label">GitHub</span>
-                                <a class="contact-value" href="https://github.com/Malek-Abdelrahman-Hassan" target="_blank" rel="noopener">Malek-Abdelrahman-Hassan</a>
-                            </span>
-                        </li>
-                    </ul>
-                    <div class="contact-actions">
-                        <a href="files/Malek-Abdelrahman-CV.pdf" class="btn btn-primary" download data-asset><i class="fas fa-download" aria-hidden="true"></i><span>Download CV</span></a>
-                        <button class="btn btn-outline" type="button" data-share><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Share this portfolio</span></button>
+                    <div class="contact-top-actions">
+                        <button class="btn btn-primary" type="button" data-open-dialog="messageDialog" aria-haspopup="dialog"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Send a message</span></button>
+                        <button class="square-btn" type="button" data-share aria-label="Share this portfolio" title="Share this portfolio"><i class="fas fa-share-nodes" aria-hidden="true"></i></button>
                     </div>
                 </div>
-                <div class="contact-form-wrapper window scroll-reveal">
-                    <div class="window-bar">
-                        <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                        <span class="window-title">message.txt</span>
+
+                <div class="contact-tiles">
+                    <div class="contact-tile">
+                        <span class="tile-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                        <div class="tile-body">
+                            <small>Get in touch</small>
+                            <strong>Email</strong>
+                            <a href="mailto:malek345abdelrhman@gmail.com">malek345abdelrhman@gmail.com</a>
+                            <p>English · Arabic</p>
+                        </div>
+                        <button class="copy-btn" type="button" data-copy="malek345abdelrhman@gmail.com" data-copy-label="Email" aria-label="Copy email address"><i class="far fa-copy" aria-hidden="true"></i></button>
                     </div>
-                    <form class="contact-form" id="contactForm" action="https://formsubmit.co/fecb7245efb979252ffe1459b4feace6" method="POST">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_next" value="https://malek.codes/#contact">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" required placeholder=" " autocomplete="name">
-                            <label for="name">Your Name</label>
+                    <div class="contact-tile">
+                        <span class="tile-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                        <div class="tile-body">
+                            <small>Professional network</small>
+                            <strong>LinkedIn</strong>
+                            <a href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener">in/malek-abdelrahman</a>
+                            <p>Connect or scan the QR code</p>
                         </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" required placeholder=" " autocomplete="email">
-                            <label for="email">Your Email</label>
+                        <a class="qr-thumb" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" aria-label="Open LinkedIn profile (QR code)">
+                            <img src="images/icons/linkedin-qr.png" alt="QR code for Malek's LinkedIn profile" loading="lazy" data-fallback="hide-parent">
+                        </a>
+                    </div>
+                    <div class="contact-tile">
+                        <span class="tile-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+                        <div class="tile-body">
+                            <small>Direct contact</small>
+                            <strong>Phone &amp; WhatsApp</strong>
+                            <a href="https://wa.me/201006399425" target="_blank" rel="noopener">(+20) 100 639 9425</a>
+                            <p>Call or message on WhatsApp</p>
                         </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
-                            <label for="message">Your Message</label>
+                        <button class="copy-btn" type="button" data-copy="+201006399425" data-copy-label="Phone number" aria-label="Copy phone number"><i class="far fa-copy" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="contact-tile">
+                        <span class="tile-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>
+                        <div class="tile-body">
+                            <small>Full profile</small>
+                            <strong>CV &amp; code</strong>
+                            <p>Education, experience, and skills — plus my code on GitHub.</p>
+                            <div class="tile-actions">
+                                <a class="btn btn-primary btn-sm" href="files/Malek-Abdelrahman-CV.pdf" download data-asset><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>
+                                <a class="btn btn-dark btn-sm" href="https://github.com/Malek-Abdelrahman-Hassan" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
-                            <span>Send Message</span>
-                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                        </button>
-                    </form>
+                    </div>
+                </div>
+
+                <div class="contact-route" aria-hidden="true">
+                    <span>Start</span>
+                    <span class="contact-route-line"><span class="contact-route-dot"></span></span>
+                    <span>Next destination</span>
                 </div>
             </div>
         </div>
@@ -1119,107 +1229,83 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-grid">
+    <footer class="site-footer">
+        <div class="footer-route" aria-hidden="true"></div>
+        <div class="container footer-inner">
             <div class="footer-brand">
-                <a href="#hero" class="footer-logo" aria-label="Back to top">
-                    <span class="logo-bracket">&lt;</span>M<span class="logo-dot">.</span>A<span class="logo-bracket">/&gt;</span>
-                </a>
-                <p class="footer-tag">Engineered with precision, built with vision.</p>
+                <a class="brand" href="#home"><span>Malek</span> <span class="accent">Abdelrahman</span></a>
+                <p>Engineered with precision, built with vision.</p>
             </div>
             <nav class="footer-nav" aria-label="Footer">
-                <a href="#about">about</a>
-                <a href="#experience">experience</a>
-                <a href="#projects">projects</a>
-                <a href="#skills">skills</a>
-                <a href="#education">education</a>
-                <a href="#passions">passions</a>
-                <a href="#contact">contact</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
             </nav>
             <div class="footer-socials">
-                <a href="mailto:malek345abdelrhman@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-                <a href="https://github.com/Malek-Abdelrahman-Hassan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a class="icon-btn" href="mailto:malek345abdelrhman@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                <a class="icon-btn" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a class="icon-btn" href="https://github.com/Malek-Abdelrahman-Hassan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <button class="back-top" type="button" id="backTop">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></button>
             </div>
         </div>
         <div class="container footer-bottom">
-            <p class="footer-copy">&copy; <span data-year>2026</span> Malek Abdelrahman</p>
-            <p class="footer-domain">malek.codes</p>
+            <p>&copy; <span data-year>2026</span> Malek Abdelrahman</p>
+            <p>Software · Testing · Automotive</p>
+            <p>malek.codes</p>
         </div>
     </footer>
 
-    <button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <!-- Profile drawer -->
-    <dialog class="drawer" id="profileDrawer" aria-labelledby="drawerName">
-        <div class="drawer-bar">
-            <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-            <span class="window-title">profile.md</span>
-            <button class="icon-btn" type="button" data-close-dialog aria-label="Close profile"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-        </div>
-        <div class="drawer-body">
-            <div class="drawer-id">
-                <img class="drawer-photo" src="images/profile-photo.jpg" alt="" width="84" height="84">
-                <div>
-                    <h2 id="drawerName">Malek Abdelrahman</h2>
-                    <p class="drawer-role">Software Development Engineer</p>
-                </div>
-            </div>
-            <p class="drawer-status"><span class="status-dot" aria-hidden="true"></span> Open to new opportunities</p>
-            <ul class="drawer-meta">
-                <li><i class="fas fa-building" aria-hidden="true"></i><span>Micro Engineering Tech Inc. · Client: GM</span></li>
-                <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cairo, Egypt · Remote</span></li>
-                <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:malek345abdelrhman@gmail.com">malek345abdelrhman@gmail.com</a><button class="copy-btn" type="button" data-copy="malek345abdelrhman@gmail.com" data-copy-label="Email" aria-label="Copy email address"><i class="far fa-copy" aria-hidden="true"></i></button></li>
-                <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+201006399425">(+20) 100 639 9425</a><button class="copy-btn" type="button" data-copy="+201006399425" data-copy-label="Phone number" aria-label="Copy phone number"><i class="far fa-copy" aria-hidden="true"></i></button></li>
-            </ul>
-            <h3 class="drawer-heading">Key highlights</h3>
-            <ol class="highlights">
-                <li><a href="#experience" data-drawer-link><span class="hl-num">01</span><span>Testing POC on a <strong>General Motors</strong> autonomous-vehicle program</span></a></li>
-                <li><a href="#experience" data-drawer-link><span class="hl-num">02</span><span><strong>500+</strong> scenario-driven test cases delivered</span></a></li>
-                <li><a href="#certifications" data-drawer-link><span class="hl-num">03</span><span><strong>IEEE</strong> publication — NILES 2024</span></a></li>
-                <li><a href="#projects" data-drawer-link><span class="hl-num">04</span><span>Siemens-sponsored <strong>AUTOSAR OS</strong> — Grade A</span></a></li>
-                <li><a href="#certifications" data-drawer-link><span class="hl-num">05</span><span><strong>ISTQB</strong> Certified Tester (CTFL)</span></a></li>
-                <li><a href="#leadership" data-drawer-link><span class="hl-num">06</span><span>Led <strong>20</strong> student activities &amp; a <strong>70</strong>-member PR team</span></a></li>
-            </ol>
-            <div class="drawer-actions">
-                <a href="files/Malek-Abdelrahman-CV.pdf" class="btn btn-primary btn-sm" download data-asset><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>
-                <a href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
-            </div>
-        </div>
-    </dialog>
 
     <!-- Project dialog -->
     <dialog class="modal" id="projectModal" aria-labelledby="projectModalTitle">
-        <div class="modal-window">
-            <div class="window-bar">
-                <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                <span class="window-title" id="projectModalFile">project.md</span>
-                <button class="icon-btn" type="button" data-close-dialog aria-label="Close project details"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-            </div>
-            <div class="modal-body">
-                <div class="modal-cover" id="projectModalCover"></div>
-                <p class="project-eyebrow" id="projectModalEyebrow"></p>
-                <h2 class="modal-title" id="projectModalTitle"></h2>
-                <p class="project-meta" id="projectModalMeta"></p>
-                <div class="modal-content" id="projectModalContent"></div>
-                <ul class="project-tech" id="projectModalTech"></ul>
-            </div>
+        <div class="modal-card">
+            <button class="modal-close" type="button" data-close-dialog aria-label="Close project details"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            <figure class="modal-cover" id="projectModalCover" hidden></figure>
+            <p class="eyebrow eyebrow-sm" id="projectModalEyebrow"></p>
+            <h2 class="modal-title" id="projectModalTitle"></h2>
+            <p class="modal-meta" id="projectModalMeta"></p>
+            <div class="modal-content" id="projectModalContent"></div>
+            <ul class="chips" id="projectModalTech"></ul>
         </div>
     </dialog>
 
     <!-- Certificate dialog -->
-    <dialog class="modal cert-modal" id="certModal" aria-labelledby="certModalTitle">
-        <div class="modal-window">
-            <div class="window-bar">
-                <span class="window-dots" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
-                <span class="window-title" id="certModalFile">certificate.webp</span>
-                <button class="icon-btn" type="button" data-close-dialog aria-label="Close certificate"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-            </div>
-            <div class="modal-body">
-                <h2 class="modal-title" id="certModalTitle"></h2>
-                <img class="cert-image" id="certModalImg" alt="">
-            </div>
+    <dialog class="modal modal-wide" id="certModal" aria-labelledby="certModalTitle">
+        <div class="modal-card">
+            <button class="modal-close" type="button" data-close-dialog aria-label="Close certificate"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            <p class="eyebrow eyebrow-sm">Certificate</p>
+            <h2 class="modal-title" id="certModalTitle"></h2>
+            <img class="cert-image" id="certModalImg" alt="">
+        </div>
+    </dialog>
+
+    <!-- Message dialog -->
+    <dialog class="modal" id="messageDialog" aria-labelledby="messageTitle">
+        <div class="modal-card">
+            <button class="modal-close" type="button" data-close-dialog aria-label="Close message form"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            <p class="eyebrow eyebrow-sm">Send a message</p>
+            <h2 class="modal-title" id="messageTitle">Let's talk.</h2>
+            <p class="modal-meta">Your message goes straight to my inbox.</p>
+            <form class="contact-form" id="contactForm" action="https://formsubmit.co/fecb7245efb979252ffe1459b4feace6" method="POST">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://malek.codes/#contact">
+                <label class="field">
+                    <span>Your name</span>
+                    <input type="text" name="name" required autocomplete="name">
+                </label>
+                <label class="field">
+                    <span>Your email</span>
+                    <input type="email" name="email" required autocomplete="email">
+                </label>
+                <label class="field">
+                    <span>Your message</span>
+                    <textarea name="message" rows="5" required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary btn-block btn-submit"><span>Send message</span><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            </form>
         </div>
     </dialog>
 
