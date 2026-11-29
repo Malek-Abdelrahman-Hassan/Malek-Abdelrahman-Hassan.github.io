@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
             panel.classList.toggle('open', open);
             panel.inert = !open;
             btn.setAttribute('aria-expanded', String(open));
-            if (label) label.textContent = open ? 'Read less' : 'Read more';
+            if (label) label.textContent = open ? (btn.dataset.lessLabel || 'Read less') : (btn.dataset.moreLabel || 'Read more');
         };
         setOpen(false);
         btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
