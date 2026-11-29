@@ -2404,6 +2404,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 @media (max-width: 420px) {
     .profile-bar-text small { display: none; }
+    .profile-bar-text strong { font-size: 0.76rem; line-height: 1.2; white-space: normal; }
+    .profile-bar-actions { gap: 6px; }
+    .profile-bar-actions .icon-btn { width: 34px; height: 34px; }
     .coverflow-stage { height: 452px; }
     .project-card { height: 430px; padding: 20px 18px 18px; }
 }
