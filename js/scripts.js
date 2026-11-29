@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 8. DIALOGS (project, certificate, message)
+    // 8. DIALOGS (project, certificate)
     // ==========================================
     function syncScrollLock() {
         root.classList.toggle('modal-open', !!document.querySelector('dialog[open]'));
@@ -767,41 +767,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 12. CONTACT FORM (FormSubmit AJAX endpoint)
-    // ==========================================
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const btn = this.querySelector('.btn-submit');
-            const original = btn.innerHTML;
-            const endpoint = this.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-            btn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
-            btn.disabled = true;
-            fetch(endpoint, { method: 'POST', body: new FormData(this), headers: { Accept: 'application/json' } })
-                .then(res => {
-                    if (!res.ok) throw new Error('send failed');
-                    btn.innerHTML = '<span>Message sent!</span><i class="fas fa-check" aria-hidden="true"></i>';
-                    showToast('Thanks — your message is on its way');
-                    contactForm.reset();
-                    setTimeout(() => closeDialog(contactForm.closest('dialog')), 1600);
-                })
-                .catch(() => {
-                    btn.innerHTML = '<span>Error — try again</span><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>';
-                })
-                .finally(() => {
-                    setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 3000);
-                });
-        });
-    }
-
-    // ==========================================
-    // 13. FOOTER YEAR
+    // 12. FOOTER YEAR
     // ==========================================
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
     // ==========================================
-    // 14. HERO ROLES (typed, one hat at a time)
+    // 13. HERO ROLES (typed, one hat at a time)
     // ==========================================
     const typed = document.querySelector('.role-typed[data-roles]');
     if (typed && !reduceMotion.matches) {

@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Roboto+Condensed:wght@700..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css?v=20261129c">
+    <link rel="stylesheet" href="css/styles.css?v=20261129d">
 
     <script type="application/ld+json">
     {
@@ -132,6 +132,7 @@
                 <a class="btn btn-primary btn-sm btn-block" href="files/Malek-Abdelrahman-CV.pdf" download><i class="fas fa-download" aria-hidden="true"></i><span>Download CV</span></a>
                 <a class="btn btn-outline btn-sm btn-block" href="https://malek-abdelrahman-hassan.github.io/MalekLearns/" target="_blank" rel="noopener"><i class="fas fa-book-open" aria-hidden="true"></i><span>MalekLearns</span></a>
                 <a class="btn btn-dark btn-sm btn-block" href="https://www.linkedin.com/in/malek-abdelrahman" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+                <a class="btn btn-dark btn-sm btn-block" href="#contact"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Contact me</span></a>
             </div>
 
             <p class="sidebar-badge"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</p>
@@ -1278,7 +1279,7 @@
                         <p>My goal is to grow as a technical leader in automotive and autonomous systems. If you're looking for technical depth, attention to detail, and real-world reliability — let's talk.</p>
                     </div>
                     <div class="contact-top-actions">
-                        <button class="btn btn-primary" type="button" data-open-dialog="messageDialog" aria-haspopup="dialog"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Send a message</span></button>
+                        <a class="btn btn-primary" href="mailto:malek345abdelrhman@gmail.com?subject=Hello%20Malek"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email me</span></a>
                         <button class="square-btn" type="button" data-share aria-label="Share this portfolio" title="Share this portfolio"><i class="fas fa-share-nodes" aria-hidden="true"></i></button>
                     </div>
                 </div>
@@ -1320,11 +1321,9 @@
                         <span class="tile-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>
                         <div class="tile-body">
                             <small>Full profile</small>
-                            <strong>CV &amp; code</strong>
-                            <p>Education, experience, and skills — plus my code on GitHub.</p>
+                            <strong>My CV</strong>
                             <div class="tile-actions">
-                                <a class="btn btn-primary btn-sm" href="files/Malek-Abdelrahman-CV.pdf" download data-asset><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>
-                                <a class="btn btn-dark btn-sm" href="https://github.com/Malek-Abdelrahman-Hassan" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                                <a class="btn btn-primary btn-sm" href="files/Malek-Abdelrahman-CV.pdf" download><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>
                             </div>
                         </div>
                     </div>
@@ -1393,34 +1392,7 @@
         </div>
     </dialog>
 
-    <!-- Message dialog -->
-    <dialog class="modal" id="messageDialog" aria-labelledby="messageTitle">
-        <div class="modal-card">
-            <button class="modal-close" type="button" data-close-dialog aria-label="Close message form"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-            <p class="eyebrow eyebrow-sm">Send a message</p>
-            <h2 class="modal-title" id="messageTitle">Let's talk.</h2>
-            <p class="modal-meta">Your message goes straight to my inbox.</p>
-            <form class="contact-form" id="contactForm" action="https://formsubmit.co/fecb7245efb979252ffe1459b4feace6" method="POST">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_next" value="https://malek.codes/#contact">
-                <label class="field">
-                    <span>Your name</span>
-                    <input type="text" name="name" required autocomplete="name">
-                </label>
-                <label class="field">
-                    <span>Your email</span>
-                    <input type="email" name="email" required autocomplete="email">
-                </label>
-                <label class="field">
-                    <span>Your message</span>
-                    <textarea name="message" rows="5" required></textarea>
-                </label>
-                <button type="submit" class="btn btn-primary btn-block btn-submit"><span>Send message</span><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
-            </form>
-        </div>
-    </dialog>
 
-    <script src="js/scripts.js?v=20261129c"></script>
+    <script src="js/scripts.js?v=20261129d"></script>
 </body>
 </html>
