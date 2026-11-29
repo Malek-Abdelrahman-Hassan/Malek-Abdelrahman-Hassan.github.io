@@ -2486,7 +2486,30 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ============ Phone layout ============ */
 @media (max-width: 760px) {
-    /* Each section fills one screen below the header and profile bar */
+    /* One top bar: the profile bar takes the brand's place once the hero scrolls away */
+    :root { --bar-h: 0px; }
+    .profile-bar {
+        top: 0;
+        right: calc(var(--gutter) + 54px);
+        z-index: 61;
+        gap: 10px;
+        height: calc(var(--header-h) - 1px);
+        padding-right: 0;
+        border-bottom: 0;
+        background: rgb(4, 5, 7);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        transform: translateY(-8px);
+    }
+    .profile-bar-avatar { width: 36px; height: 36px; }
+    .profile-bar-text strong { font-size: 0.72rem; }
+    .profile-bar-actions { gap: 5px; }
+    .profile-bar-actions .icon-btn { width: 32px; height: 32px; }
+    @media (max-width: 374px) {
+        .profile-bar-text { display: none; }
+    }
+
+    /* Each section fills one screen below the top bar */
     .section,
     .section.projects {
         min-height: calc(100svh - var(--header-h) - var(--bar-h));
