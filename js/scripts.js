@@ -716,4 +716,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // 13. FOOTER YEAR
     // ==========================================
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+    // ==========================================
+    // 14. HERO ROLES (typed, one hat at a time)
+    // ==========================================
+    const typed = document.querySelector('.role-typed[data-roles]');
+    if (typed && !reduceMotion.matches) {
+        const roles = typed.dataset.roles.split('|').map(r => r.trim()).filter(Boolean);
+        let roleIndex = 0;
+        let chars = roles[0].length;
+        let deleting = true;
+
+        const tick = () => {
+            const role = roles[roleIndex];
+            chars += deleting ? -1 : 1;
+            typed.textContent = role.slice(0, chars);
+            let delay = deleting ? 35 : 70;
+            if (!deleting && chars === role.length) {
+                deleting = true;
+                delay = 2200;
+            } else if (deleting && chars === 0) {
+                deleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 400;
+            }
+            setTimeout(tick, delay);
+        };
+        if (roles.length > 1) setTimeout(tick, 2600);
+    }
 });
