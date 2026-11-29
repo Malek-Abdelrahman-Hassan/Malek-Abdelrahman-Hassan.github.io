@@ -405,6 +405,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const closer = e.target.closest('[data-close-dialog]');
         if (closer) closeDialog(closer.closest('dialog'));
+        const tabLink = e.target.closest('[data-select-tab]');
+        if (tabLink) document.getElementById(tabLink.dataset.selectTab)?.click();
     });
 
     // Project details
