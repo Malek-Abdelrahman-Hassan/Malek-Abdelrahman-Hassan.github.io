@@ -812,6 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const panelOf = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
         let wasSelected = false;
         let wasCollapsed = false;
+        let forceOpen = false;
 
         const syncExpanded = () => {
             xpTabs.forEach(tab => {
@@ -835,11 +836,17 @@ document.addEventListener('DOMContentLoaded', () => {
             syncExpanded();
         };
 
+        // Links like "Founder & PM of FitMax" click the tab for you; they should always open it.
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-select-tab]')) forceOpen = true;
+        }, true);
+        document.addEventListener('click', () => { forceOpen = false; });
         // Capture phase: read the state before the tabs module selects the tab.
         xpTabsWrap.addEventListener('click', (e) => {
             const tab = e.target.closest('[role="tab"]');
-            wasSelected = !!tab && e.isTrusted && tab.getAttribute('aria-selected') === 'true';
+            wasSelected = !!tab && !forceOpen && tab.getAttribute('aria-selected') === 'true';
             wasCollapsed = xp.classList.contains('is-collapsed');
+            forceOpen = false;
         }, true);
         // Keyboard selection (arrow keys) should show the chosen panel.
         xp.addEventListener('tabchange', () => {
