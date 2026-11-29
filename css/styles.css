@@ -398,6 +398,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     background: #fff;
 }
 .org-logo img { width: 100%; height: 100%; padding: 10%; object-fit: contain; }
+.org-logo-fill img { padding: 4%; object-fit: cover; }
 .org-logo-icon { background: #eaf2ff; color: var(--accent-deep); font-size: 0.95rem; }
 .org-logo-lg { width: 58px; height: 58px; border-radius: 14px; font-size: 1.35rem; }
 
@@ -858,23 +859,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-avatar .status-dot { right: 11%; bottom: 11%; width: 24px; height: 24px; border-width: 4px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.hero-orgs { display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; max-width: 440px; }
+.hero-orgs { display: grid; grid-auto-rows: 1fr; gap: 12px; width: 100%; max-width: 400px; }
 
 .org-card {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 18px 20px;
+    gap: 14px;
+    padding: 14px 16px;
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     background: rgba(12, 16, 22, 0.8);
     transition: transform 0.25s var(--ease), border-color 0.25s;
 }
 .org-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent-rgb), 0.55); }
-.org-card .org-logo { width: 62px; height: 62px; border-radius: 14px; }
+.org-card .org-logo { width: 54px; height: 54px; border-radius: 13px; }
 .org-card-text { min-width: 0; }
 .org-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.org-card-top strong { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+.org-card-top strong { font-size: 0.95rem; font-weight: 800; line-height: 1.3; }
 .org-card-top em {
     padding: 2px 7px;
     border: 1px solid rgba(var(--accent-rgb), 0.4);
@@ -889,7 +890,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .org-card small {
     display: block;
     margin-top: 4px;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     line-height: 1.35;
     color: var(--text-muted);
 }
