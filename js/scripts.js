@@ -255,9 +255,65 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectedIndex = () => Math.max(0, stops.findIndex(s => s.getAttribute('aria-selected') === 'true'));
         const markPassed = (index) => stops.forEach((stop, i) => stop.classList.toggle('is-passed', i < index));
 
+        // Autopilot: advance to the next waypoint every DWELL ms while the route is on screen.
+        const DWELL = 7000;
+        const toggle = route.querySelector('[data-route-toggle]');
+        const toggleLabel = toggle?.querySelector('.route-autoplay-label');
+        const toggleIcon = toggle?.querySelector('i');
+        const progressBar = route.querySelector('.route-progress span');
+        const details = route.querySelector('.route-details');
+        let playing = !reduceMotion.matches;
+        let visible = false;
+        let reading = false;
+        let autoAdvance = false;
+        let elapsed = 0;
+        let last = 0;
+        let tickFrame = 0;
+
+        const showProgress = () => {
+            if (progressBar) progressBar.style.transform = `scaleX(${(elapsed / DWELL).toFixed(4)})`;
+        };
+
+        function tick(now) {
+            if (playing && visible && !reading && !document.hidden) {
+                elapsed += Math.min(100, now - last);
+                if (elapsed >= DWELL && route.selectTab) {
+                    autoAdvance = true;
+                    route.selectTab((selectedIndex() + 1) % stops.length);
+                    autoAdvance = false;
+                }
+                showProgress();
+            }
+            last = now;
+            tickFrame = requestAnimationFrame(tick);
+        }
+
+        function syncLoop() {
+            cancelAnimationFrame(tickFrame);
+            if (playing && visible) {
+                last = performance.now();
+                tickFrame = requestAnimationFrame(tick);
+            }
+        }
+
+        function setPlaying(on) {
+            playing = on;
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', String(on));
+                toggle.setAttribute('aria-label', on ? 'Pause autopilot' : 'Resume autopilot');
+                if (toggleLabel) toggleLabel.textContent = on ? 'Autopilot on' : 'Paused · reading';
+                if (toggleIcon) toggleIcon.className = on ? 'fas fa-pause' : 'fas fa-play';
+            }
+            syncLoop();
+        }
+
         route.addEventListener('tabchange', (e) => {
             markPassed(e.detail.index);
+            elapsed = 0;
+            showProgress();
             if (started) driveTo(parkAt(e.detail.index));
+            // A waypoint picked by hand means the visitor wants to read it.
+            if (!autoAdvance && started && playing) setPlaying(false);
         });
 
         route.querySelectorAll('[data-route-next]').forEach(btn => {
@@ -266,8 +322,15 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        if (toggle) toggle.addEventListener('click', () => setPlaying(!playing));
+        if (details) {
+            details.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') reading = true; });
+            details.addEventListener('pointerleave', () => { reading = false; });
+        }
+
         place(0);
         markPassed(selectedIndex());
+        setPlaying(playing);
 
         const begin = () => {
             if (started) return;
@@ -275,15 +338,15 @@ document.addEventListener('DOMContentLoaded', () => {
             driveTo(parkAt(selectedIndex()));
         };
         if ('IntersectionObserver' in window) {
-            const routeObserver = new IntersectionObserver((entries) => {
-                if (entries.some(entry => entry.isIntersecting)) {
-                    begin();
-                    routeObserver.disconnect();
-                }
-            }, { threshold: 0.4 });
-            routeObserver.observe(route);
+            new IntersectionObserver((entries) => {
+                visible = entries.some(entry => entry.isIntersecting);
+                if (visible) begin();
+                syncLoop();
+            }, { threshold: 0.4 }).observe(route);
         } else {
+            visible = true;
             begin();
+            syncLoop();
         }
     });
 

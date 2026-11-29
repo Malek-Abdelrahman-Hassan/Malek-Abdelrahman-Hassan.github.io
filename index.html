@@ -1151,15 +1151,20 @@
             <header class="section-head">
                 <p class="eyebrow">Leadership &amp; societies</p>
                 <h2 class="section-title">Leading people <span class="accent">beyond code</span>.</h2>
-                <p class="section-lead">Student and community roles that taught me project management, fundraising, public relations, and how to bring people together. Pick a waypoint and the car drives there.</p>
+                <p class="section-lead">Student and community roles that taught me project management, fundraising, public relations, and how to bring people together. The car drives itself from stop to stop — pause anytime to read, or pick a waypoint yourself.</p>
             </header>
 
             <div class="route" data-route data-tabs>
                 <div class="route-board">
-                    <div class="route-meta" aria-hidden="true">
-                        <span><i class="fas fa-route"></i> Route · 4 waypoints</span>
-                        <span class="route-meta-live"><span class="pulse-dot"></span>Autopilot on</span>
+                    <div class="route-meta">
+                        <span aria-hidden="true"><i class="fas fa-route"></i> Route · 4 waypoints</span>
+                        <button class="route-autoplay" type="button" data-route-toggle aria-pressed="true" aria-label="Pause autopilot">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            <span class="route-autoplay-label">Autopilot on</span>
+                            <i class="fas fa-pause" aria-hidden="true"></i>
+                        </button>
                     </div>
+                    <div class="route-progress" aria-hidden="true"><span></span></div>
                     <div class="route-map">
                         <svg class="route-svg" viewBox="0 0 1000 420" aria-hidden="true" focusable="false">
                             <defs>
