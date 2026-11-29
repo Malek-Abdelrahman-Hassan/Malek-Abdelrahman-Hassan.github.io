@@ -261,40 +261,63 @@ document.addEventListener('DOMContentLoaded', () => {
         const toggleLabel = toggle?.querySelector('.route-autoplay-label');
         const toggleIcon = toggle?.querySelector('i');
         const progressBar = route.querySelector('.route-progress span');
-        const details = route.querySelector('.route-details');
         let playing = !reduceMotion.matches;
         let visible = false;
-        let reading = false;
         let autoAdvance = false;
-        let elapsed = 0;
-        let last = 0;
-        let tickFrame = 0;
+        let running = false;
+        let remaining = DWELL;
+        let runStart = 0;
+        let timer = 0;
 
-        const showProgress = () => {
-            if (progressBar) progressBar.style.transform = `scaleX(${(elapsed / DWELL).toFixed(4)})`;
-        };
-
-        function tick(now) {
-            if (playing && visible && !reading && !document.hidden) {
-                elapsed += Math.min(100, now - last);
-                if (elapsed >= DWELL && route.selectTab) {
-                    autoAdvance = true;
-                    route.selectTab((selectedIndex() + 1) % stops.length);
-                    autoAdvance = false;
-                }
-                showProgress();
+        // Timed with setTimeout + a CSS transition: requestAnimationFrame stalls whenever the page isn't painting.
+        function setBar(fraction, ms) {
+            if (!progressBar) return;
+            progressBar.style.transition = 'none';
+            progressBar.style.transform = `scaleX(${fraction.toFixed(4)})`;
+            if (ms) {
+                void progressBar.offsetWidth;
+                progressBar.style.transition = `transform ${ms}ms linear`;
+                progressBar.style.transform = 'scaleX(1)';
             }
-            last = now;
-            tickFrame = requestAnimationFrame(tick);
+        }
+
+        function advance() {
+            running = false;
+            remaining = DWELL;
+            if (!route.selectTab) return;
+            autoAdvance = true;
+            route.selectTab((selectedIndex() + 1) % stops.length);
+            autoAdvance = false;
+        }
+
+        function stopClock() {
+            if (!running) return;
+            running = false;
+            clearTimeout(timer);
+            remaining = Math.max(0, remaining - (performance.now() - runStart));
+            setBar(1 - remaining / DWELL);
         }
 
         function syncLoop() {
-            cancelAnimationFrame(tickFrame);
-            if (playing && visible) {
-                last = performance.now();
-                tickFrame = requestAnimationFrame(tick);
+            if (!(playing && visible && !document.hidden)) {
+                stopClock();
+                return;
             }
+            if (running) return;
+            running = true;
+            runStart = performance.now();
+            setBar(1 - remaining / DWELL, remaining);
+            timer = setTimeout(advance, remaining);
         }
+
+        function resetClock() {
+            stopClock();
+            remaining = DWELL;
+            setBar(0);
+            syncLoop();
+        }
+
+        document.addEventListener('visibilitychange', syncLoop);
 
         function setPlaying(on) {
             playing = on;
@@ -309,11 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         route.addEventListener('tabchange', (e) => {
             markPassed(e.detail.index);
-            elapsed = 0;
-            showProgress();
             if (started) driveTo(parkAt(e.detail.index));
             // A waypoint picked by hand means the visitor wants to read it.
             if (!autoAdvance && started && playing) setPlaying(false);
+            resetClock();
         });
 
         route.querySelectorAll('[data-route-next]').forEach(btn => {
@@ -323,10 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (toggle) toggle.addEventListener('click', () => setPlaying(!playing));
-        if (details) {
-            details.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') reading = true; });
-            details.addEventListener('pointerleave', () => { reading = false; });
-        }
 
         place(0);
         markPassed(selectedIndex());
@@ -342,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 visible = entries.some(entry => entry.isIntersecting);
                 if (visible) begin();
                 syncLoop();
-            }, { threshold: 0.4 }).observe(route);
+            }, { threshold: 0.25 }).observe(route);
         } else {
             visible = true;
             begin();
