@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const root = document.documentElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const phone = window.matchMedia('(max-width: 760px)');
     const pad = (n) => String(n).padStart(2, '0');
     const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
 
@@ -299,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function syncLoop() {
-            if (!(playing && visible && !document.hidden)) {
+            if (!(playing && visible && !document.hidden && !phone.matches)) {
                 stopClock();
                 return;
             }
@@ -318,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.addEventListener('visibilitychange', syncLoop);
+        phone.addEventListener('change', syncLoop);
 
         function setPlaying(on) {
             playing = on;
@@ -798,4 +800,96 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         if (roles.length > 1) setTimeout(tick, 2600);
     }
+
+    // ==========================================
+    // 14. PHONE: EXPERIENCE ACCORDION (panel opens under its tab)
+    // ==========================================
+    const xp = document.querySelector('.xp');
+    const xpTabsWrap = xp?.querySelector('.xp-tabs');
+    const xpPanelsWrap = xp?.querySelector('.xp-panels');
+    if (xp && xpTabsWrap && xpPanelsWrap) {
+        const xpTabs = [...xpTabsWrap.querySelectorAll('[role="tab"]')];
+        const panelOf = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+        let wasSelected = false;
+        let wasCollapsed = false;
+
+        const syncExpanded = () => {
+            xpTabs.forEach(tab => {
+                if (!phone.matches) {
+                    tab.removeAttribute('aria-expanded');
+                    return;
+                }
+                const open = tab.getAttribute('aria-selected') === 'true' && !xp.classList.contains('is-collapsed');
+                tab.setAttribute('aria-expanded', String(open));
+            });
+        };
+
+        const layout = () => {
+            xpTabs.forEach(tab => {
+                const panel = panelOf(tab);
+                if (!panel) return;
+                if (phone.matches) tab.after(panel);
+                else xpPanelsWrap.appendChild(panel);
+            });
+            xp.classList.toggle('is-collapsed', phone.matches);
+            syncExpanded();
+        };
+
+        // Capture phase: read the state before the tabs module selects the tab.
+        xpTabsWrap.addEventListener('click', (e) => {
+            const tab = e.target.closest('[role="tab"]');
+            wasSelected = !!tab && e.isTrusted && tab.getAttribute('aria-selected') === 'true';
+            wasCollapsed = xp.classList.contains('is-collapsed');
+        }, true);
+        // Keyboard selection (arrow keys) should show the chosen panel.
+        xp.addEventListener('tabchange', () => {
+            if (phone.matches) xp.classList.remove('is-collapsed');
+            syncExpanded();
+        });
+        xpTabsWrap.addEventListener('click', (e) => {
+            const tab = e.target.closest('[role="tab"]');
+            if (!tab || !phone.matches) return;
+            xp.classList.toggle('is-collapsed', wasSelected && !wasCollapsed);
+            syncExpanded();
+            const top = tab.getBoundingClientRect().top;
+            if (top < 0 || top > window.innerHeight * 0.6) tab.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+        });
+
+        layout();
+        phone.addEventListener('change', layout);
+    }
+
+    // ==========================================
+    // 15. PHONE: COLLAPSIBLE CARDS (certifications, courses, leadership)
+    // ==========================================
+    document.querySelectorAll('[data-m-acc]').forEach(item => {
+        const head = item.querySelector('[data-m-acc-head]');
+        if (!head) return;
+        const setOpen = (open) => {
+            item.classList.toggle('is-m-open', open);
+            item.classList.toggle('is-m-collapsed', !open);
+            head.setAttribute('aria-expanded', String(open));
+        };
+        const sync = () => {
+            if (phone.matches) {
+                head.setAttribute('role', 'button');
+                head.tabIndex = 0;
+                setOpen(false);
+                return;
+            }
+            item.classList.remove('is-m-open', 'is-m-collapsed');
+            ['role', 'tabindex', 'aria-expanded'].forEach(attr => head.removeAttribute(attr));
+        };
+        item.addEventListener('click', (e) => {
+            if (!phone.matches || e.target.closest('a, button')) return;
+            setOpen(!item.classList.contains('is-m-open'));
+        });
+        head.addEventListener('keydown', (e) => {
+            if (!phone.matches || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            setOpen(!item.classList.contains('is-m-open'));
+        });
+        sync();
+        phone.addEventListener('change', sync);
+    });
 });
