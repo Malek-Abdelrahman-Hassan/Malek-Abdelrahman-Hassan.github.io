@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malek.codes/sitemap.xml
+Sitemap: https://portfolio.malek.codes/sitemap.xml
